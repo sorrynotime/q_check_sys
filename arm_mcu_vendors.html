@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国产芯片厂商速查表 · MCU / SoC / IP</title>
+<style>
+  :root {
+    --bg:#f5f7fa; --card:#fff; --ink:#1f2937; --muted:#6b7280;
+    --line:#e5e7eb; --accent:#2563eb; --soft:#eff6ff;
+    --tag:#eef2ff; --tag-ink:#4338ca; --warn-bg:#fef2f2; --warn-ink:#b91c1c;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px 20px 64px; background:var(--bg); color:var(--ink);
+         font:14px/1.6 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:1400px; margin:0 auto; }
+  header h1 { margin:0 0 4px; font-size:25px; }
+  header p { margin:0 0 18px; color:var(--muted); font-size:12px; }
+
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:12px;
+           padding:14px 16px; margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  #q { width:100%; padding:10px 14px; font-size:14px; border:1px solid var(--line);
+       border-radius:8px; outline:none; }
+  #q:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--soft); }
+  .frow { display:flex; align-items:flex-start; gap:10px; margin-top:12px; }
+  .flabel { flex:0 0 76px; font-size:12px; font-weight:600; color:#374151; padding-top:6px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { padding:4px 11px; border:1px solid var(--line); border-radius:20px;
+          background:#fff; color:#4b5563; font-size:12px; cursor:pointer; user-select:none;
+          transition:.12s; }
+  .chip:hover { border-color:#93c5fd; color:var(--accent); }
+  .chip.on { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  .bar { display:flex; justify-content:space-between; align-items:center; margin:14px 2px 10px; }
+  #count { font-size:12px; color:var(--muted); }
+  #reset { font-size:12px; color:var(--accent); background:none; border:0; cursor:pointer; }
+
+  .tablebox { background:var(--card); border:1px solid var(--line); border-radius:12px;
+              overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  table { width:100%; border-collapse:collapse; }
+  thead th { position:sticky; top:0; z-index:1; background:#f9fafb; color:#374151;
+             text-align:left; font-size:12px; font-weight:600; padding:11px 13px;
+             border-bottom:1px solid var(--line); white-space:nowrap; }
+  tbody td { padding:10px 13px; border-bottom:1px solid #f0f1f3; vertical-align:top; }
+  tbody tr:hover { background:#fafbff; }
+  tbody tr:last-child td { border-bottom:0; }
+  .vendor { font-weight:600; white-space:nowrap; }
+  .vendor a { color:var(--accent); text-decoration:none; }
+  .vendor a:hover { text-decoration:underline; }
+  .en { color:var(--muted); font-size:11px; font-weight:400; display:block; }
+  .type { font-size:12px; white-space:nowrap; color:#4b5563; }
+  .models { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:12px; color:#374151; }
+  .tag { display:inline-block; padding:1px 7px; margin:1px 3px 1px 0; background:var(--tag);
+         color:var(--tag-ink); border-radius:4px; font-size:11px; font-weight:600; white-space:nowrap; }
+  .tag.g { background:#ecfdf5; color:#047857; }
+  .tag.p { background:#fdf2f8; color:#be185d; }
+  .warn { display:block; margin-top:3px; padding:1px 7px; background:var(--warn-bg);
+          color:var(--warn-ink); border:1px solid #fecaca; border-radius:4px;
+          font-size:11px; font-weight:600; }
+  .feature { color:#4b5563; font-size:12px; min-width:230px; }
+  .site a { color:var(--accent); text-decoration:none; font-size:12px; white-space:nowrap; }
+  .site a:hover { text-decoration:underline; }
+  .empty { padding:28px; text-align:center; color:var(--muted); display:none; }
+  .note { margin-top:16px; padding:13px 17px; background:#fffbeb; border:1px solid #fde68a;
+          border-radius:10px; font-size:12px; color:#78350f; line-height:1.85; }
+  .note b:first-child { display:block; margin-bottom:4px; font-size:13px; }
+  footer { margin-top:16px; color:var(--muted); font-size:11px; }
+  @media (max-width:900px) {
+    body { padding:18px 10px 40px; }
+    table,thead,tbody,tr,td,th { display:block; }
+    thead { display:none; }
+    tbody tr { border-bottom:1px solid var(--line); padding:10px 6px; }
+    tbody td { border:0; padding:3px 8px; }
+    tbody td::before { content:attr(data-l); display:inline-block; width:48px; color:var(--muted); font-size:11px; }
+    .flabel { flex-basis:100%; padding-top:0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>国产芯片厂商速查表 · MCU / SoC / IP</h1>
+    <p>不限内核架构：Cortex-M / Cortex-A / Cortex-R / RISC-V / Xtensa / 自研核 · 含无线连接与车规 SoC · 点击厂商名或官网直达 · 整理于 2026-12-15</p>
+  </header>
+
+  <div class="panel">
+    <input id="q" type="search" placeholder="搜索厂商 / 系列 / 型号 / 特点，例如 ESP32、泰凌、车规、Wi-Fi…" autocomplete="off">
+    <div class="frow"><div class="flabel">SoC 类型</div><div class="chips" id="f-type"></div></div>
+    <div class="frow"><div class="flabel">CPU 内核</div><div class="chips" id="f-core"></div></div>
+    <div class="frow"><div class="flabel">射频 / 连接</div><div class="chips" id="f-rf"></div></div>
+  </div>
+
+  <div class="bar">
+    <span id="count"></span>
+    <button id="reset">清除全部筛选</button>
+  </div>
+
+  <div class="tablebox">
+    <table>
+      <thead><tr>
+        <th style="width:128px">厂商</th>
+        <th style="width:88px">类型</th>
+        <th style="width:270px">代表型号</th>
+        <th style="width:160px">CPU 内核</th>
+        <th style="width:118px">射频</th>
+        <th>特点 / 备注</th>
+        <th style="width:135px">官网</th>
+      </tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <div class="empty" id="empty">没有匹配的厂商，换个条件试试。</div>
+  </div>
+
+  <div class="note">
+    <b>口径与踩坑说明</b>
+    ① <b>筛选为组合逻辑</b>：同一维度多选取"或"，不同维度取"且"，再叠加关键词搜索。<br>
+    ② <b>内核</b>一栏按"主 CPU"归类；很多 SoC 是异构（如全志 T527 = 8×A55 + RISC-V E906 实时核、恒玄 BES2800 = M55 + Star-MC1 + NPU），以应用核为主标注，特点列补充。<br>
+    ③ <span class="warn" style="display:inline-block;margin:0">发布存疑</span>：官网挂出参数或拿过奖，但渠道实际难拿货 / 量产状态不明（如 N32H78x、MM32H5480）——<b>参数表不等于可采购</b>，选型前先向代理要样片。<br>
+    ④ Star-MC1、青稞、KungFu、TC32、Xtensa 均非 Arm 原厂 Cortex 核；平头哥玄铁、奕斯伟是 <b>CPU IP 授权</b>厂商，本身不卖通用 MCU。<br>
+    ⑤ 型号与规格以官网最新数据手册为准；部分官网对脚本访问返回 403/468（反爬），浏览器可正常打开。
+  </div>
+  <footer>点击厂商名或官网链接在新标签页打开 · 本地文件，可离线查看</footer>
+</div>
+
+<script>
+// t=类型 c=内核 r=射频  v=厂商 e=英文 u=官网 s=系列 m=代表型号 f=特点 w=存疑提示
+const DATA = [
+  // ===== 通用 MCU (Cortex-M) =====
+  {v:'兆易创新',e:'GigaDevice',u:'https://www.gd32mcu.com/',t:['通用MCU'],c:['M3','M4','M7','M23/M33'],r:['无'],
+   s:'GD32',m:'GD32F103 / F303 / E230 / E503 / H78D / A5(车规)',
+   f:'国产 MCU 出货龙头，85+ 系列 800+ 款；与 STM32 引脚兼容，资料与生态最全；另有 GD32V RISC-V 产品线。'},
+  {v:'普冉半导体',e:'Puya / 688766',u:'https://www.puyasemi.com',t:['通用MCU'],c:['M0/M0+','M4'],r:['无'],
+   s:'PY32',m:'PY32F002A / F003 / F030 / F072 / F403 / E407(M4)',
+   f:'Flash/EEPROM 起家，MCU 走极致性价比；超值系列 M0+ 32MHz、SOP8/QFN20 小封装，主打电子烟、数码显示、8 位替代。'},
+  {v:'雅特力',e:'Artery',u:'https://www.arterychip.com/cn/index.jsp',t:['通用MCU'],c:['M4','M0/M0+'],r:['无'],
+   s:'AT32',m:'AT32F403A / F423 / F435 / L021 / A423(车规) / M412',
+   f:'主频最高 240MHz，自研 sLib 安全库；AEC-Q100 / ISO 26262 / IEC 61508 认证；电机与车规产品线完整。'},
+  {v:'灵动微',e:'MindMotion',u:'https://www.mindmotion.com.cn',t:['通用MCU'],c:['M3','M0/M0+','Star-MC1'],r:['无'],
+   s:'MM32',m:'MM32F3270 / F5330 / L0130 / SPIN / H5480',
+   f:'1.8–5.5V 宽压，主力 M3/M0+ 走量，电机与车规齐全；同时获 KEIL/IAR/SEGGER 官方支持。',
+   w:'MM32H5480（Star-MC1/300MHz）官网挂着、拿过奖，但渠道难寻，按"发布存疑"看待。'},
+  {v:'小华半导体',e:'XHSC / 原华大 MCU',u:'https://www.xhsc.com.cn',t:['通用MCU'],c:['M4','M0/M0+'],r:['无'],
+   s:'HC32',m:'HC32F460 / F4A0 / L072 / M140 / A4A0(车规)',
+   f:'中国电子（CEC）旗下；F460 为 168MHz/512KB；L 系列深睡 1.2μA，超低功耗见长。'},
+  {v:'极海半导体',e:'Geehy',u:'https://www.geehy.com',t:['通用MCU'],c:['M3','M4','M0/M0+'],r:['无'],
+   s:'APM32 / G32',m:'APM32F103 / F407 / F427 / G32R501 / A407(车规)',
+   f:'纳思达旗下；55nm 工艺，集成国密算法；G32R5 实时控制 200MHz；车规覆盖 ASIL-B~D。'},
+  {v:'国民技术',e:'Nations / NSING',u:'https://www.nationstech.com',t:['通用MCU'],c:['M4','M7','M0/M0+'],r:['无'],
+   s:'N32',m:'N32G430 / H487 / L406 / A455(车规) / H787(双核)',
+   f:'集成 SM2/3/4 国密硬件加速，车规 ASIL-D 流程认证；安全芯片与 MCU 双主线。',
+   w:'N32H78x/H787（M7+M4 双核 600MHz）官宣 2025-07 量产，但市面难拿货，按"发布存疑"看待。'},
+  {v:'中颖电子',e:'SinoWealth',u:'https://www.sinowealth.com',t:['通用MCU'],c:['M3','M0/M0+'],r:['无'],
+   s:'SH32 / SH30',m:'SH32F9803 / F9001 / SH30F / SH4225(车规)',
+   f:'主打家电、电机、电表；SH4225 车规 M3 用于车载 BLDC/PMSM；另有 1T 8051 系列（SH79F）。'},
+  {v:'复旦微电子',e:'FMSH',u:'https://www.fmsh.com',t:['通用MCU'],c:['M0/M0+'],r:['无'],
+   s:'FM33',m:'FM33A0xx / LG0xx / LE0xx / LC',
+   f:'智能电表 MCU 国内份额领先；集成 LCD 驱动、温补 RTC、AES；1.8–5.5V 低功耗，另有 FPGA 产品线。'},
+  {v:'芯海科技',e:'Chipsea',u:'https://www.chipsea.com',t:['通用MCU'],c:['M0/M0+'],r:['无'],
+   s:'CS32',m:'CS32F03x / A01x / L010 / G02x / F116Q(车规)',
+   f:'"全信号链"定位，高精度 ADC / 模拟前端优势明显；Type-C PD、快充协议与车规 MCU 齐全。'},
+  {v:'士兰微',e:'Silan',u:'https://www.silan.com.cn',t:['通用MCU'],c:['M0/M0+'],r:['无'],
+   s:'SC32F',m:'SC32F5616 / F5432 / F58128(双核) / F68160',
+   f:'IDM 模式，MCU 与 IPM 功率器件配套；增强 PWM/ADC，主攻白电、电机、数字电源。'},
+  {v:'中微半导',e:'CMS / 688380',u:'http://www.mcu.com.cn',t:['通用MCU'],c:['M4','M0/M0+'],r:['无'],
+   s:'BAT32 / CMS32',m:'BAT32A459(车规 M4F) / A259 / CMS32F159 / M6610',
+   f:'电机 FOC 与白电见长；BAT32A459 为 M4F 80MHz/512KB、CAN-FD、ASIL-B。'},
+  {v:'沁恒微电子',e:'WCH',u:'https://www.wch.cn',t:['通用MCU','RISC-V MCU'],c:['M3','RISC-V'],r:['蓝牙'],
+   s:'CH32F / CH32V / CH58x',m:'CH32F103(M3) / CH32V103 / V203 / V303 / CH582(BLE)',
+   f:'自研青稞 RISC-V 内核 + 专业接口 IP（USB/以太网/蓝牙）；M3 仅 CH32F 系列，主力已转向 RISC-V。'},
+  {v:'杰发科技',e:'AutoChips / 四维图新',u:'https://www.autochips.com',t:['车规MCU'],c:['M4','M3','M0/M0+'],r:['无'],
+   s:'AC78xx',m:'AC7801 / AC7811 / AC7840x / AC7870',
+   f:'专注车规 MCU，累计出货破亿颗；支持 AUTOSAR MCAL，ASIL-B/D，车身控制、BMS、OBC 等。'},
+  {v:'比亚迪半导体',e:'BYD Semi',u:'https://www.bydmicro.com',t:['车规MCU'],c:['M0/M0+'],r:['无'],
+   s:'BF / BS',m:'BF7807AMXX / BF7707AMXX / BF7905AMXX',
+   f:'32 位 M0+ 工业/家电三合一 MCU，128KB Flash；车规 MCU 以自用为主，另有 8 位 8051 系列。'},
+  {v:'航顺芯片',e:'HK / Hangsun',u:'http://www.hsxp-hk.com',t:['通用MCU'],c:['M4','M3','M0/M0+'],r:['无'],
+   s:'HK32',m:'HK32F103 / F030 / F39A / A040(车规)',
+   f:'型号丰富、性价比高；经济型/主流型/高性能/车规齐全，ISO 26262 ASIL-D 流程认证。'},
+  {v:'赛元微',e:'SOCMCU / 688381',u:'http://www.socmcu.com',t:['通用MCU'],c:['M0/M0+'],r:['无'],
+   s:'SC / SH',m:'SC92F / SC95F(1T 8051) / SC32F(M0+)',
+   f:'深圳厂商，1T 8051 内核 MCU 走量极大（家电、小家电、显示面板），近年补 M0+ 32 位线；性价比高、抗干扰强。',
+   w:'官网域名 socmcu.com 未在本次 curl 中核验，如打不开可搜索"赛元微"进入。'},
+  {v:'中科芯',e:'CETC 58',u:'https://www.cetc58.com',t:['通用MCU','车规MCU'],c:['M4','M3','M0/M0+'],r:['无'],
+   s:'CKS / CKS32',m:'CKS32F103 / CKS32F4xx / CKS32L0xx',
+   f:'中国电子科技集团第 58 所，老牌军工/工业 MCU 供应商，CIS 数字 IC 设计中心，产品线覆盖 M0/M3/M4 与车规。',
+   w:'官网域名 cetc58.com 未在本次 curl 中核验，如打不开可搜索"中科芯 CKS32"进入。'},
+  {v:'芯邦科技',e:'Chipsbank',u:'https://www.chipsbank.com',t:['通用MCU'],c:['M0/M0+'],r:['无'],
+   s:'CBM / CBC',m:'CBM2199 / CBM2210 / CBC32 系列',
+   f:'U 盘/读卡器控制芯片起家，市占率领先；延伸至 MCU 与触控芯片，主攻消费电子与存储控制。',
+   w:'官网域名 chipsbank.com 未在本次 curl 中核验，如打不开可搜索"芯邦科技"进入。'},
+  {v:'云途半导体',e:'YTMicro',u:'http://www.ytmicro.com',t:['车规MCU'],c:['M7','M23/M33','M0/M0+'],r:['无'],
+   s:'YTM32',m:'YTM32B1L(M0+) / B1M(M33) / B1H(M7锁步) / Z1M',
+   f:'专注高端车规控制 MCU/HPU，团队来自国际一线车规厂；AEC-Q100 G1 + ISO 26262（B1H 达 ASIL-D），自研 AUTOSAR MCAL，2026 年单月出货破 600 万颗。'},
+  {v:'国芯科技',e:'C*Core / 688262',u:'https://www.china-core.com',t:['车规MCU','CPU IP'],c:['M0/M0+','自研核','RISC-V'],r:['无'],
+   s:'CCFC / CCR / CCM',m:'CCFC2010/3007/3012PT(车规) / CCR7002 / CCR4001S / CCM3310S',
+   f:'自研 C*Core 内核（兼容 PowerPC）+ RISC-V；车规域控 CCFC3012 对标 Infineon TC399、ASIL-D；CCR7002 为四核 RISC-V + 0.3TOPS NPU 的 AI MCU（与赛昉共研）。'},
+  {v:'华润微',e:'China Resources Micro',u:'https://www.crmicro.com',t:['通用MCU'],c:['M0/M0+','M3','M4'],r:['无'],
+   s:'CDC / CSC',m:'CDC32F / CS32F / CSC32F 系列',
+   f:'IDM 模式，MCU 与功率器件（MOSFET/IGBT）配套供货；主攻家电、电机、电源与工业控制。',
+   w:'官网域名 crmicro.com 未在本次 curl 中核验，如打不开可搜索"华润微电子"进入。'},
+  {v:'峰岹科技',e:'Fortior Tech / 688279',u:'https://fortiortech.com',t:['通用MCU','车规MCU'],c:['自研核'],r:['无'],
+   s:'FU / FT',m:'FU7512/64/65/74Q1(车规) / FT32F 系列',
+   f:'电机驱动专用 SoC 头部厂商，自研电机控制专用 IP 内核 + ME 双核架构，硬件固化 FOC；FU75 车规系列 AEC-Q100 G1，单芯片集成预驱/运放/电源，覆盖车载风扇、水泵、座椅等。'},
+  {v:'凌鸥创芯',e:'LKS MCU',u:'https://www.lksmcu.com',t:['通用MCU'],c:['M0/M0+'],r:['无'],
+   s:'LKS32MC',m:'LKS32MC03x / 05x / 08x / 09x / 45x',
+   f:'电控专用 MCU，96MHz Cortex-M0 + 自研电机控制 DSP（FOC 电流环 1.2μs），集成 PGA/ADC/运放/预驱，主打 BLDC/PMSM、电动工具、家电与伺服。'},
+  {v:'曦华科技',e:'Xihua Tech',u:'https://www.xihuatech.com',t:['车规MCU'],c:['M4','M0/M0+'],r:['无'],
+   s:'XH7 / XH6',m:'XH7 系列 / XH6 系列',
+   f:'车规 MCU 与触控/显示驱动厂商，产品覆盖车身控制、智能座舱交互，符合 AEC-Q100 与 ISO 26262 流程。',
+   w:'官网域名 xihuatech.com 未在本次 curl 中核验，如打不开可搜索"曦华科技"进入。'},
+
+  // ===== RISC-V MCU / IP =====
+  {v:'芯旺微电子',e:'ChipON',u:'https://www.chipon-ic.com',t:['车规MCU','通用MCU'],c:['自研核'],r:['无'],
+   s:'KF32 / KF8',m:'KF32A136 / A146 / A156 / F350 / L530',
+   f:'自研 KungFu32/KungFu64 内核（非 Arm、非 RISC-V），软硬全栈自主；车规 MCU 已在几十款品牌车型量产，ASIL-D 流程认证。'},
+  {v:'博流智能',e:'Bouffalo Lab',u:'https://www.bouffalolab.com',t:['无线SoC'],c:['RISC-V'],r:['Wi-Fi','蓝牙','Zigbee/Thread'],
+   s:'BL 系列',m:'BL602 / BL604 / BL702 / BL706 / BL606P(四模双核)',
+   f:'2019 年量产首颗低功耗 Wi-Fi，2020 年推出业界首颗 RISC-V Wi-Fi+BLE 二合一；支持 Matter，接入 AliOS/OpenHarmony 生态。'},
+  {v:'赛昉科技',e:'StarFive',u:'http://www.starfivetech.com/',t:['应用处理器','RISC-V MCU'],c:['RISC-V'],r:['无'],
+   s:'昉·惊鸿 / 昉·天枢',m:'JH7110(四核 A55 级) / JH-B100(BMC) / CF3310 / CF5010',
+   f:'JH7110 为全球首款量产高性能 RISC-V 应用处理器（28nm/1.5GHz，支持 Linux）；自研 CPU IP + NoC，VisionFive 开发板生态。'},
+  {v:'平头哥',e:'T-Head / 阿里',u:'https://occ.t-head.cn',t:['CPU IP'],c:['RISC-V'],r:['无'],
+   s:'玄铁 XuanTie',m:'C906 / C908 / C910 / C920 / C950 / E902 / E906 / R908',
+   f:'国内 RISC-V IP 核心供应商，累计授权芯片出货超 45 亿颗；C 系列应用处理、E 系列 MCU、R 系列实时；出售 IP 授权，非成品 MCU。'},
+  {v:'奕斯伟计算',e:'ESWIN Computing',u:'https://www.eswincomputing.com',t:['CPU IP'],c:['RISC-V'],r:['无'],
+   s:'玄灵 / 玄衍',m:'S500 / S500A / E330 / R500A / R520A',
+   f:'RISC-V IP 厂商，32/64 位内核覆盖 MCU 到应用处理；R500A 为全球首个通过 ASIL-B 认证的 RISC-V 内核，R520A 达 ASIL-D。'},
+  {v:'芯来科技',e:'Nuclei',u:'https://www.nucleisys.com',t:['CPU IP'],c:['RISC-V'],r:['无'],
+   s:'N / NA / UX',m:'N200/N300(对标 M3/M4/M33) / N600/N900 / NA300(车规 ASIL-B/D) / UX900(对标 A53)',
+   f:'国内 RISC-V CPU IP 授权量领先（100+ 客户），翱捷 Wi-Fi 6、多个 MCU 厂商均用其核；NMSIS 库兼容 CMSIS，迁移成本低；NA300 为车规核。'},
+  {v:'中科昊芯',e:'Haawking',u:'https://haawking.cn/',t:['通用MCU','CPU IP'],c:['RISC-V'],r:['无'],
+   s:'HX2000 (DSC)',m:'HXS320F28027/049C/035 / F28379D / F280039C',
+   f:'自研 H28x 内核的 32 位 RISC-V DSP（DSC），对标 TI C2000，主频 120–280MHz、带 FPU/CLA/TMU/CLB；主打电机 FOC、光伏逆变、数字电源，已获 AEC-Q100 车规认证。'},
+  {v:'算能',e:'SOPHGO',u:'https://www.sophgo.com',t:['应用处理器','CPU IP'],c:['RISC-V'],r:['无'],
+   s:'SG / CV',m:'SG2042(64核 RISC-V) / SG2380 / CV18xx',
+   f:'原比特大陆 AI 芯片团队；SG2042 为全球首款 64 核 RISC-V 服务器级处理器，SG2380 面向边缘/桌面；CV 系列为 RISC-V AI 视觉 SoC。'},
+  {v:'进迭时空',e:'SpacemiT',u:'https://www.spacemit.com',t:['应用处理器'],c:['RISC-V'],r:['无'],
+   s:'K1 / K2',m:'K1(8核 RISC-V) / K2',
+   f:'高性能 RISC-V 应用处理器，K1 为 8 核 64 位 RISC-V、支持 Linux，面向 AI PC、边缘计算与机器人；配套 RISC-V 软件生态。'},
+
+  // ===== 无线连接 SoC =====
+  {v:'乐鑫科技',e:'Espressif / 688018',u:'https://www.espressif.com',t:['无线SoC'],c:['RISC-V','Xtensa'],r:['Wi-Fi','蓝牙'],
+   s:'ESP32 / ESP8266',m:'ESP32(Xtensa 双核) / S3 / C3 / C6 / P4 / E22',
+   f:'全球 Wi-Fi MCU 出货第一，累计出货超 10 亿颗；自研 RISC-V 内核，C/P 系列已全面转向 RISC-V；开发者生态极强。'},
+  {v:'泰凌微电子',e:'Telink / 688591',u:'https://www.telink-semi.cn',t:['无线SoC'],c:['RISC-V','自研核'],r:['蓝牙','Zigbee/Thread','2.4G私有','Wi-Fi'],
+   s:'TLSR / TL / TC',m:'TLSR825x / TLSR951x / TL721x / TL323x / TC321x',
+   f:'无线 IoT SoC 产品最全之一：BLE/经典蓝牙/蓝牙 Mesh/Zigbee/Thread/Matter/Wi-Fi 6/2.4G 私有；主攻键鼠遥控、电子价签、无线音频。'},
+  {v:'恒玄科技',e:'Bestechnic / 688608',u:'https://www.bestechnic.com',t:['音频/穿戴SoC','无线SoC'],c:['M4','Star-MC1'],r:['蓝牙','Wi-Fi'],
+   s:'BES',m:'BES2300 / BES2700 / BES2800BP / BES2800HP',
+   f:'超低功耗无线计算 SoC 龙头；BES2800 为 6nm，双核 M55 + 双核 Star-MC1 + 自研 NPU，用于智能手表/AI 眼镜（小米 AI 眼镜 Pro 等）。'},
+  {v:'中科蓝讯',e:'Bluetrum / 688332',u:'https://www.bluetrum.com',t:['音频/穿戴SoC','无线SoC'],c:['RISC-V'],r:['蓝牙'],
+   s:'AB / BT',m:'AB57 系列 / AB561X / AB573X / BT8922',
+   f:'自成立即采用 RISC-V，蓝牙音频芯片累计出货超 1 亿颗；全集成射频/编解码/电源管理，主攻 TWS、开放式耳机、蓝牙音箱。'},
+  {v:'杰理科技',e:'Zhuhai Jieli',u:'https://www.zh-jieli.com',t:['音频/穿戴SoC','无线SoC'],c:['自研核'],r:['蓝牙'],
+   s:'AC / AD',m:'AC693N / AC695N / AC697N / AD698N',
+   f:'蓝牙音频 SoC 国产出货最大系列之一；AC69 全集成射频/基带/DSP/PMU，外围极简 BOM 低，主打耳机与音箱。'},
+  {v:'炬芯科技',e:'Actions / 688049',u:'https://www.actions-semi.com',t:['音频/穿戴SoC','无线SoC'],c:['自研核'],r:['蓝牙'],
+   s:'ATS',m:'ATS2935 / ATS288X / ATS2835P / ATS3085 / ATS3089',
+   f:'CK802 自研核 + CEVA DSP；蓝牙 6.0 / LE Audio / Auracast；主攻蓝牙音箱、智能手表、无线麦克风、端侧 AI 处理器。'},
+  {v:'思澈科技',e:'SiFli',u:'https://www.sifli.com',t:['音频/穿戴SoC','无线SoC'],c:['RISC-V','M4'],r:['蓝牙'],
+   s:'SF32',m:'SF32LB52x / SF32LB55x',
+   f:'超低功耗蓝牙 MCU/SoC，主打智能穿戴、人机交互与图形显示；团队芯片累计出货超 10 亿颗。'},
+  {v:'翱捷科技',e:'ASR / 688220',u:'https://www.asrmicro.com',t:['无线SoC'],c:['RISC-V','M4'],r:['蜂窝','Wi-Fi','蓝牙'],
+   s:'ASR',m:'ASR595X / ASR160x / ASR39xx',
+   f:'蜂窝基带起家（4G/5G/Cat.1），Wi-Fi 6 芯片集成芯来 RISC-V N300；与阿里合作在 5G/NB-IoT 集成玄铁 IP。'},
+  {v:'嘉德兴电子',e:'Godsend',u:'https://www.szgodsend.com',t:['无线SoC'],c:['无核/射频收发'],r:['LoRa/Sub-GHz'],
+   s:'QX / Sub-1G',m:'QX403(直替 Si4463) / QX 系列',
+   f:'深圳厂商（2010 年成立），Sub-1G/NFC/电机驱动芯片；QX403 对 Silicon Labs Si4463 做 Pin-to-Pin + 寄存器兼容，119–1050MHz、-126dBm、+20dBm，休眠 30nA，硬件 AES/CRC/FEC；FSK/OOK 调制（非 LoRa），主打三表集抄、安防遥控、工业传感国产替代，价格较进口低 50–60%。'},
+  {v:'博通集成',e:'Beken / 603068',u:'https://www.beken.cn',t:['无线SoC'],c:['M4'],r:['Wi-Fi','蓝牙','2.4G私有'],
+   s:'BK / BEKEN',m:'BK7231 / BK7236 / BK3432 / BK2461',
+   f:'Wi-Fi/BT/2.4G 无线 SoC 老牌厂商，BK723x 系列广泛用于智能照明、插座、小家电；性价比高、资料开源。',
+   w:'官网域名 beken.cn 未在本次 curl 中核验，如打不开可搜索"博通集成"进入。'},
+  {v:'联盛德',e:'Winner Micro',u:'https://www.winnermicro.com',t:['无线SoC'],c:['M4'],r:['Wi-Fi','蓝牙'],
+   s:'W / H',m:'W600 / W601 / W800 / W801',
+   f:'IoT Wi-Fi SoC 厂商，W600/W800 集成 Cortex-M4 + Wi-Fi + BLE，支持 RTOS 与阿里云/腾讯云，主攻智能家电与物联网模组。'},
+
+  // ===== A 核应用处理器 / AI 视觉 =====
+  {v:'全志科技',e:'Allwinner / 300458',u:'https://www.allwinnertech.com',t:['应用处理器','AI视觉SoC'],c:['A7/A53','A55','A76'],r:['无'],
+   s:'T / R / V / MR',m:'T113-i(双A7) / T527(8×A55) / T736(A76+A55) / V85x / MR153',
+   f:'应用处理器 + RISC-V 实时核异构（T527 含 E906）；D1 搭载玄铁 C906 已大批量；主攻工业、车载、机器人、智能视觉。'},
+  {v:'瑞芯微',e:'Rockchip / 603893',u:'https://www.rock-chips.com',t:['应用处理器','AI视觉SoC'],c:['A53','A55','A76'],r:['无'],
+   s:'RK / RV',m:'RK3588(4×A76+4×A55) / RK3576 / RK3568 / RV1126B / RV1106',
+   f:'AIoT 应用处理器龙头；RK3588 支持 8K 解码、6TOPS NPU；RV 系列为 AI 视觉处理器，Android/Linux SDK 完善。'},
+  {v:'晶晨半导体',e:'Amlogic / 688099',u:'https://www.amlogic.com',t:['应用处理器','AI视觉SoC'],c:['A53','A73','A76'],r:['无'],
+   s:'S / A / T / C',m:'S905X5 / S928X(A76+A55) / A311D(5TOPS) / C308X(4TOPS) / T962X3',
+   f:'智能机顶盒/电视 SoC 全球领先；S928X 为首颗 8K UHD STB SoC；近年发力智能影像与车载。'},
+  {v:'星宸科技',e:'SigmaStar / 301536',u:'https://www.sigmastar.com.cn',t:['AI视觉SoC'],c:['A7/A53'],r:['无'],
+   s:'SSC',m:'SSC338Q / SSC30KQ / SSC37E / SSC8836',
+   f:'原联发科视讯团队拆分，IPC/视觉 SoC 出货领先；内置自研 ISP + NPU，主攻摄像头、智能门禁、车载视觉。'},
+  {v:'富瀚微',e:'Fullhan / 300613',u:'https://www.fullhan.com',t:['AI视觉SoC'],c:['A7/A53'],r:['无'],
+   s:'FH',m:'FH8858V500 / FH8856 / FH8626 / FH8330E(车载)',
+   f:'视频监控 ISP/SoC 老牌厂商，海思视觉产品线的重要替代；4K AI ISP 网络摄像机 SoC、车载前装图像处理芯片。'},
+  {v:'北京君正',e:'Ingenic / 300223',u:'https://www.ingenic.com.cn',t:['AI视觉SoC','应用处理器'],c:['自研核','RISC-V'],r:['无'],
+   s:'T / X / 君正',m:'T41 / T31 / X2600 / 智能座舱 RISC-V 芯片',
+   f:'XBurst 自研核起家，近年转 RISC-V；收购 ISSI 后布局车规存储；视觉 AIoT 与车规芯片双线，RISC-V 座舱芯片已通过 AEC-Q100。'},
+  {v:'国科微',e:'GoKe / 300672',u:'https://www.goke.com',t:['AI视觉SoC'],c:['A7/A53'],r:['无'],
+   s:'GK',m:'GK72xx / GK76xx',
+   f:'8K 超高清解码、智能视频监控与车载 AI 芯片；覆盖媒体显示、AI 视觉、端侧 AI、无线连接。'},
+  {v:'紫光展锐',e:'UNISOC',u:'https://www.unisoc.com',t:['应用处理器'],c:['A53','A55','A76'],r:['蜂窝'],
+   s:'虎贲 / 春藤',m:'虎贲 T7520 / T618 / UMS512 / 春藤 V510(5G)',
+   f:'国内手机基带与应用处理器双龙头之一，5G SoC 全覆盖；同时做 IoT/可穿戴平台。手机 SoC 一般不对小客户开放。'},
+  {v:'华为海思',e:'HiSilicon',u:'https://www.hisilicon.com',t:['应用处理器','AI视觉SoC','车规SoC'],c:['A53','A55','A72','A76'],r:['无'],
+   s:'麒麟 / 昇腾 / MDC',m:'麒麟 9000S / 昇腾 310 / MDC 610 / 鸿鹄',
+   f:'Cortex-A 全栈自研平台，手机/AI/车载域控；受外部限制，通用对外供货与资料获取受限。'},
+
+  // ===== 车规 SoC =====
+  {v:'芯驰科技',e:'SemiDrive',u:'https://semidrive.com',t:['车规SoC'],c:['A55','R5'],r:['无'],
+   s:'X / V / G',m:'X9SP(12×A55/100K DMIPS) / V9P(20TOPS) / G9(网关) / X10(4nm)',
+   f:'国内座舱芯片装机量本土第一（10 万以上车型），覆盖 50+ 车型；AEC-Q100 Grade2 + ISO 26262 ASIL-B，硬隔离安全岛。'},
+  {v:'黑芝麻智能',e:'Black Sesame / 2533.HK',u:'https://www.blacksesame.com.cn',t:['车规SoC'],c:['A55'],r:['无'],
+   s:'华山 / 武当',m:'华山 A1000(58TOPS) / A1000L / A2000X(1000TOPS) / 武当 C1296',
+   f:'自动驾驶与舱驾融合 SoC；A1000 已量产上车（吉利/领克/东风等），A2000 获 ASIL-D 产品认证，C1296 支持一芯多域。'},
+  {v:'地平线',e:'Horizon Robotics / 9660.HK',u:'https://www.horizon.cc',t:['车规SoC'],c:['A53','A55'],r:['无'],
+   s:'征程 / 旭日',m:'征程 2 / 征程 3 / 征程 5(128TOPS) / 征程 6',
+   f:'自研 BPU 架构，自动驾驶计算方案；征程系列大规模量产上车，配套算法工具链与开发套件完善。'}
+];
+
+const TYPES=['通用MCU','车规MCU','RISC-V MCU','无线SoC','音频/穿戴SoC','应用处理器','AI视觉SoC','车规SoC','CPU IP'];
+const CORES=['M0/M0+','M3','M4','M7','M23/M33','A7/A53','A53','A55','A76','RISC-V','Xtensa','Star-MC1','自研核','无核/射频收发'];
+const RFS=['无','Wi-Fi','蓝牙','Zigbee/Thread','2.4G私有','蜂窝','LoRa/Sub-GHz'];
+
+const state={q:'',t:new Set(),c:new Set(),r:new Set()};
+const tagClass=x=>x==='RISC-V'?'g':(x==='A53'||x==='A55'||x==='A76'||x==='A7/A53')?'p':'';
+
+function buildChips(id,list,key){
+  const box=document.getElementById(id);
+  list.forEach(x=>{
+    const b=document.createElement('span');
+    b.className='chip'; b.textContent=x;
+    b.onclick=()=>{ state[key].has(x)?state[key].delete(x):state[key].add(x); b.classList.toggle('on'); render(); };
+    box.appendChild(b);
+  });
+}
+function match(set,arr){ return !set.size || arr.some(x=>set.has(x)); }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function render(){
+  const q=state.q.trim().toLowerCase();
+  const rows=DATA.filter(d=>{
+    if(q && !(d.v+d.e+d.s+d.m+d.f+d.t.join()+d.c.join()+d.r.join()).toLowerCase().includes(q)) return false;
+    return match(state.t,d.t)&&match(state.c,d.c)&&match(state.r,d.r);
+  });
+  document.getElementById('tb').innerHTML=rows.map(d=>`<tr>
+    <td class="vendor" data-l="厂商"><a href="${d.u}" target="_blank" rel="noopener">${esc(d.v)}<span class="en">${esc(d.e)}</span></a></td>
+    <td class="type" data-l="类型">${d.t.map(esc).join('<br>')}</td>
+    <td class="models" data-l="型号"><b>${esc(d.s)}</b><br>${esc(d.m)}</td>
+    <td data-l="内核">${d.c.map(x=>`<span class="tag ${tagClass(x)}">${esc(x)}</span>`).join('')}</td>
+    <td data-l="射频">${d.r.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</td>
+    <td class="feature" data-l="特点">${esc(d.f)}${d.w?`<span class="warn">${esc(d.w)}</span>`:''}</td>
+    <td class="site" data-l="官网"><a href="${d.u}" target="_blank" rel="noopener">官网 ↗</a></td>
+  </tr>`).join('');
+  document.getElementById('empty').style.display=rows.length?'none':'block';
+  document.getElementById('count').textContent=`显示 ${rows.length} / ${DATA.length} 家厂商`;
+}
+
+buildChips('f-type',TYPES,'t');
+buildChips('f-core',CORES,'c');
+buildChips('f-rf',RFS,'r');
+document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value;render();});
+document.getElementById('reset').onclick=()=>{
+  state.q=''; state.t.clear(); state.c.clear(); state.r.clear();
+  document.getElementById('q').value='';
+  document.querySelectorAll('.chip.on').forEach(b=>b.classList.remove('on'));
+  render();
+};
+render();
+</script>
+</body>
+</html>

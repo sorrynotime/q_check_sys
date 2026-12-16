@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>境外芯片厂商速查表 · MCU / SoC / IP</title>
+<style>
+  :root {
+    --bg:#f5f7fa; --card:#fff; --ink:#1f2937; --muted:#6b7280;
+    --line:#e5e7eb; --accent:#2563eb; --soft:#eff6ff;
+    --tag:#eef2ff; --tag-ink:#4338ca; --warn-bg:#fef2f2; --warn-ink:#b91c1c;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px 20px 64px; background:var(--bg); color:var(--ink);
+         font:14px/1.6 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:1450px; margin:0 auto; }
+  header h1 { margin:0 0 4px; font-size:25px; }
+  header p { margin:0 0 18px; color:var(--muted); font-size:12px; }
+
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:12px;
+           padding:14px 16px; margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  #q { width:100%; padding:10px 14px; font-size:14px; border:1px solid var(--line);
+       border-radius:8px; outline:none; }
+  #q:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--soft); }
+  .frow { display:flex; align-items:flex-start; gap:10px; margin-top:12px; }
+  .flabel { flex:0 0 76px; font-size:12px; font-weight:600; color:#374151; padding-top:6px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { padding:4px 11px; border:1px solid var(--line); border-radius:20px;
+          background:#fff; color:#4b5563; font-size:12px; cursor:pointer; user-select:none;
+          transition:.12s; }
+  .chip:hover { border-color:#93c5fd; color:var(--accent); }
+  .chip.on { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  .bar { display:flex; justify-content:space-between; align-items:center; margin:14px 2px 10px; }
+  #count { font-size:12px; color:var(--muted); }
+  #reset { font-size:12px; color:var(--accent); background:none; border:0; cursor:pointer; }
+
+  .tablebox { background:var(--card); border:1px solid var(--line); border-radius:12px;
+              overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  table { width:100%; border-collapse:collapse; }
+  thead th { position:sticky; top:0; z-index:1; background:#f9fafb; color:#374151;
+             text-align:left; font-size:12px; font-weight:600; padding:11px 13px;
+             border-bottom:1px solid var(--line); white-space:nowrap; }
+  tbody td { padding:10px 13px; border-bottom:1px solid #f0f1f3; vertical-align:top; }
+  tbody tr:hover { background:#fafbff; }
+  tbody tr:last-child td { border-bottom:0; }
+  .vendor { font-weight:600; white-space:nowrap; }
+  .vendor a { color:var(--accent); text-decoration:none; }
+  .vendor a:hover { text-decoration:underline; }
+  .en { color:var(--muted); font-size:11px; font-weight:400; display:block; }
+  .type,.region { font-size:12px; white-space:nowrap; color:#4b5563; }
+  .models { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:12px; color:#374151; }
+  .tag { display:inline-block; padding:1px 7px; margin:1px 3px 1px 0; background:var(--tag);
+         color:var(--tag-ink); border-radius:4px; font-size:11px; font-weight:600; white-space:nowrap; }
+  .tag.g { background:#ecfdf5; color:#047857; }
+  .tag.p { background:#fdf2f8; color:#be185d; }
+  .warn { display:block; margin-top:3px; padding:1px 7px; background:var(--warn-bg);
+          color:var(--warn-ink); border:1px solid #fecaca; border-radius:4px;
+          font-size:11px; font-weight:600; }
+  .feature { color:#4b5563; font-size:12px; min-width:230px; }
+  .site a { color:var(--accent); text-decoration:none; font-size:12px; white-space:nowrap; }
+  .site a:hover { text-decoration:underline; }
+  .empty { padding:28px; text-align:center; color:var(--muted); display:none; }
+  .note { margin-top:16px; padding:13px 17px; background:#fffbeb; border:1px solid #fde68a;
+          border-radius:10px; font-size:12px; color:#78350f; line-height:1.85; }
+  .note b:first-child { display:block; margin-bottom:4px; font-size:13px; }
+  footer { margin-top:16px; color:var(--muted); font-size:11px; }
+  @media (max-width:900px) {
+    body { padding:18px 10px 40px; }
+    table,thead,tbody,tr,td,th { display:block; }
+    thead { display:none; }
+    tbody tr { border-bottom:1px solid var(--line); padding:10px 6px; }
+    tbody td { border:0; padding:3px 8px; }
+    tbody td::before { content:attr(data-l); display:inline-block; width:48px; color:var(--muted); font-size:11px; }
+    .flabel { flex-basis:100%; padding-top:0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>境外芯片厂商速查表 · MCU / SoC / IP</h1>
+    <p>中国大陆以外的主要厂商（含中国台湾地区企业）· Cortex-M / Cortex-A / Neoverse / RISC-V / 自研核 · 点击厂商名或官网直达 · 整理于 2026-12-15</p>
+  </header>
+
+  <div class="panel">
+    <input id="q" type="search" placeholder="搜索厂商 / 系列 / 型号 / 特点，例如 STM32、nRF54、TriCore、车规…" autocomplete="off">
+    <div class="frow"><div class="flabel">SoC 类型</div><div class="chips" id="f-type"></div></div>
+    <div class="frow"><div class="flabel">CPU 内核</div><div class="chips" id="f-core"></div></div>
+    <div class="frow"><div class="flabel">射频 / 连接</div><div class="chips" id="f-rf"></div></div>
+    <div class="frow"><div class="flabel">总部地区</div><div class="chips" id="f-region"></div></div>
+  </div>
+
+  <div class="bar">
+    <span id="count"></span>
+    <button id="reset">清除全部筛选</button>
+  </div>
+
+  <div class="tablebox">
+    <table>
+      <thead><tr>
+        <th style="width:130px">厂商</th>
+        <th style="width:64px">地区</th>
+        <th style="width:86px">类型</th>
+        <th style="width:280px">代表型号</th>
+        <th style="width:170px">CPU 内核</th>
+        <th style="width:112px">射频</th>
+        <th>特点 / 备注</th>
+        <th style="width:80px">官网</th>
+      </tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <div class="empty" id="empty">没有匹配的厂商，换个条件试试。</div>
+  </div>
+
+  <div class="note">
+    <b>口径与说明</b>
+    ① 本表收录<b>中国大陆以外</b>的主要芯片厂商，含中国台湾地区企业（地区列统一标注"中国台湾"）。与国内版《arm_mcu_vendors.html》配套使用。<br>
+    ② <b>筛选为组合逻辑</b>：同一维度多选取"或"，不同维度取"且"，再叠加关键词搜索。<br>
+    ③ <b>CPU 内核</b>按主应用/控制核归类；很多 SoC 异构（如 TI TDA4VM = A72 + 6×R5F + C7x DSP + MMA），以主核标注并在特点列补充。<br>
+    ④ <b>自研核</b>包含 TriCore、PowerPC、RX/RH850、AVR/PIC、MIPS、Oryon、Apple Silicon、Arm C1 等；Neoverse 为 Arm 服务器/高性能核；<b>无核/射频收发</b>指 Semtech LoRa 这类不带 CPU 的纯射频芯片（需外接 MCU）。<br>
+    ⑤ 部分官网对脚本访问返回 403/404/000（反爬或超时），浏览器可正常打开；型号规格以官网最新数据手册为准。
+  </div>
+  <footer>点击厂商名或官网链接在新标签页打开 · 本地文件，可离线查看</footer>
+</div>
+
+<script>
+// v=厂商 e=英文/备注 u=官网 region=地区 t=类型 c=内核 r=射频 s=系列 m=代表型号 f=特点 w=备注
+const DATA = [
+  // ===== 通用 MCU =====
+  {v:'意法半导体',e:'STMicroelectronics',u:'https://www.st.com',region:'欧洲',t:['通用MCU','车规MCU'],c:['M0/M0+','M3','M4','M7','M23/M33','M55/M85'],r:['无'],
+   s:'STM32 / SPC5 / Stellar',m:'STM32F103 / F407 / H743 / U585 / H7RS / SPC58 / Stellar E',
+   f:'全球通用 MCU 龙头，STM32 生态最全（CubeMX/CubeIDE/HAL），覆盖 M0 到 M7/M55；车规另有 SPC5（PowerPC/Cortex-M）与新一代 Stellar（M7/M4），面向动力、底盘与区域控制。'},
+  {v:'恩智浦',e:'NXP',u:'https://www.nxp.com',region:'欧洲',t:['通用MCU','车规MCU','应用处理器'],c:['M0/M0+','M3','M4','M7','M23/M33','A53','A55','A72'],r:['Wi-Fi','蓝牙'],
+   s:'LPC / MCX / i.MX / S32',m:'LPC55S69 / MCX N947 / i.MX 93 / i.MX 8M Plus / S32K3xx / S32G3',
+   f:'LPC 老牌广受欢迎，MCX 为新一代；i.MX 8/9 应用处理器覆盖 A53/A55/A72 + M33/M7 实时域；车规 S32K 为 M4/M7 MCU、S32G 为网关/区域处理器，AUTOSAR 支持完善。'},
+  {v:'微芯科技',e:'Microchip (含 Atmel)',u:'https://www.microchip.com',region:'美国',t:['通用MCU','车规MCU'],c:['M0/M0+','M4','M7','自研核'],r:['无'],
+   s:'SAM / AVR / PIC',m:'SAM D21 / SAME70 / SAMD51 / AVR ATmega328 / PIC32MZ',
+   f:'收购 Atmel 后同时拥有 AVR/PIC 8/16 位与 SAM Cortex-M 线；AVR 生态（Arduino）庞大；开发工具 MPLAB X 免费。'},
+  {v:'瑞萨电子',e:'Renesas',u:'https://www.renesas.com',region:'日本',t:['通用MCU','车规MCU','车规SoC'],c:['M0/M0+','M4','M23/M33','M55/M85','自研核','A55','A76'],r:['蓝牙'],
+   s:'RA / RX / RH850 / R-Car',m:'RA4M1 / RA8D1(M85) / RX65N / RH850/U2x / R-Car V4H',
+   f:'RA 基于 Cortex-M（RA8 为首批 M85 之一），RX/RH850 为自研核；RH850 车身/动力/网关车规 MCU 海量装车；R-Car V4H/S4 为 ADAS 与网关 SoC，全球领先。'},
+  {v:'德州仪器',e:'TI',u:'https://www.ti.com',region:'美国',t:['通用MCU','车规MCU','应用处理器'],c:['M0/M0+','M4','A53','自研核'],r:['蓝牙','2.4G私有'],
+   s:'MSPM0 / C2000 / Sitara / Hercules',m:'MSPM0G3507 / TMS320F28379D / AM623 / TDA4VM / TMS570LS3137',
+   f:'C2000 是数字电源/电机控制事实标准；MSP430/MSPM0 超低功耗；Sitara AM6x 为工业 A53，TDA4VM 车规视觉 SoC（A72+R5F+C7x）；Hercules/TMS570 为锁步安全 MCU。'},
+  {v:'英飞凌',e:'Infineon',u:'https://www.infineon.com',region:'欧洲',t:['通用MCU','车规MCU'],c:['M0/M0+','M4','M7','自研核'],r:['蓝牙','Wi-Fi'],
+   s:'XMC / PSoC / AURIX',m:'XMC4500 / PSoC 6 / AURIX TC3x(TC39x) / TC4x(TC4Dx)',
+   f:'PSoC 可编程模拟/数字阵列独树一帜；AURIX TriCore 是车规动力/底盘/制动/EPS 主力（TC4x 集成 PPU、ASIL-D，非 Cortex 核）；收购 Cypress 后补齐 Wi-Fi/BT。'},
+  {v:'Silicon Labs',e:'Silicon Labs',u:'https://www.silabs.com',region:'美国',t:['通用MCU','无线SoC'],c:['M0/M0+','M3','M4','M23/M33','无核/射频收发'],r:['蓝牙','Zigbee/Thread','2.4G私有','LoRa/Sub-GHz'],
+   s:'EFM32 / EFR32 / Si446x',m:'EFM32PG / EFR32MG21 / EFR32BG22 / Si4463(Sub-GHz 收发)',
+   f:'EFM32 超低功耗 MCU；EFR32 多协议无线 SoC（BLE/Zigbee/Thread）；Si4463 为经典 Sub-GHz FSK/OOK 收发器（142–1050MHz、-126dBm、+20dBm、QFN20，不带 MCU 核），国产 QX403 即 Pin-to-Pin 直替它；Simplicity Studio + WDS 生态完善。'},
+  {v:'新唐科技',e:'Nuvoton',u:'https://www.nuvoton.com',region:'中国台湾',t:['通用MCU'],c:['M0/M0+','M4','M23/M33'],r:['无'],
+   s:'M 系列 / NUC',m:'M051 / M451 / M471 / M481 / NUC980',
+   f:'中国台湾地区厂商，MCU 产品线完整（M0/M4/M23），主打工业、家电、电机；还有 NUC 系列 A 核工控 MP 与音频芯片。'},
+  {v:'合泰半导体',e:'Holtek',u:'https://www.holtek.com',region:'中国台湾',t:['通用MCU'],c:['M0/M0+','M3','M4'],r:['无'],
+   s:'HT32 / HT66',m:'HT32F52352 / HT32F1655 / HT66F',
+   f:'中国台湾地区厂商，MCU 与 8 位 MCU 并重，家电/电池供电/显示器应用见长。'},
+  {v:'Ambiq',e:'Ambiq Micro',u:'https://ambiq.com',region:'美国',t:['通用MCU'],c:['M0/M0+','M4','M55/M85'],r:['蓝牙'],
+   s:'Apollo',m:'Apollo510 / Apollo520 / Apollo550',
+   f:'主打超低功耗，自研 SPOT 阈值电压技术；Apollo510 为 Cortex-M55 + Ethos-U55 NPU，可穿戴与边缘 AI 续航领先。'},
+
+  // ===== 无线连接 SoC =====
+  {v:'Nordic 半导体',e:'Nordic Semiconductor',u:'https://www.nordicsemi.com',region:'欧洲',t:['无线SoC'],c:['M4','M23/M33'],r:['蓝牙','Zigbee/Thread','2.4G私有','蜂窝'],
+   s:'nRF52 / nRF53 / nRF54 / nRF91',m:'nRF52840 / nRF5340(双M33) / nRF54L15 / nRF54LM20B / nRF9161',
+   f:'BLE 全球龙头，nRF54 系列集成 Cortex-M33 与自研 Axon NPU；nRF Connect SDK 生态极佳；覆盖 BLE/Mesh/Thread/Matter/蜂窝/NTN 卫星。'},
+  {v:'高通',e:'Qualcomm',u:'https://www.qualcomm.com',region:'美国',t:['无线SoC','应用处理器','车规SoC'],c:['自研核','A53','A55','A76'],r:['Wi-Fi','蓝牙','蜂窝'],
+   s:'骁龙 / QCC / Snapdragon Ride',m:'骁龙 8 Elite Gen 5 / QCC5181 / SA8650P / Ride Elite',
+   f:'手机 SoC 与基带全球龙头，自研 Oryon CPU；QCC 系列为 TWS 音频主力；Snapdragon Ride 面向舱驾一体与 ADAS。'},
+  {v:'联发科',e:'MediaTek',u:'https://www.mediatek.com',region:'中国台湾',t:['无线SoC','应用处理器','车规SoC'],c:['自研核','A53','A55','A76'],r:['Wi-Fi','蓝牙','蜂窝'],
+   s:'天玑 / Genio / 天玑汽车',m:'天玑 9500 / Genio 1200(MT8395) / Genio 520 / C-X1',
+   f:'中国台湾地区厂商，手机 SoC 出货全球前列，天玑 9500 采用 Arm C1 核族；Genio 为 IoT 边缘 AI 平台；车载 C-X1 面向智能座舱。'},
+  {v:'瑞昱',e:'Realtek',u:'https://www.realtek.com',region:'中国台湾',t:['无线SoC'],c:['M4','M23/M33'],r:['Wi-Fi','蓝牙'],
+   s:'RTL87xx / RTL88xx',m:'RTL8720DN / RTL8762 / RTL8812',
+   f:'中国台湾地区厂商，Wi-Fi/BT 芯片与网卡方案出货巨大；RTL8720 为 Wi-Fi+BLE MCU，Ameba SDK 支持 Arduino。'},
+  {v:'u-blox',e:'u-blox',u:'https://www.u-blox.com',region:'欧洲',t:['无线SoC'],c:['M4'],r:['蜂窝','GNSS','Wi-Fi','蓝牙'],
+   s:'NINA / ANNA / SARA / M8',m:'NINA-W10 / SARA-R5 / ZED-F9P',
+   f:'瑞士厂商，蜂窝（LTE-M/NB-IoT）、GNSS 定位与 Wi-Fi/BT 模组/芯片方案领先，主打工业与车规联网。'},
+  {v:'Semtech',e:'Semtech (升特)',u:'https://www.semtech.com',region:'美国',t:['无线SoC'],c:['无核/射频收发'],r:['LoRa/Sub-GHz','2.4G私有','GNSS'],
+   s:'LoRa Connect / LoRa Edge / LoRa Plus',m:'SX1280 / SX1281(2.4G LoRa) / LR1121(多频+卫星) / SX1262 / LLCC68 / LR2021(Gen4)',
+   f:'LoRa 技术发明者与核心 IP 持有方，全球 5 亿+ LoRa 器件；SX1280 为 2.4GHz LoRa/FLRC 收发器，LR1121 支持 Sub-GHz+2.4GHz+卫星 L/S 频段；均为纯射频收发器（不带 CPU 核，需外接 MCU）。'},
+
+  // ===== 音频 / 穿戴 SoC =====
+  {v:'苹果',e:'Apple',u:'https://www.apple.com',region:'美国',t:['应用处理器','音频/穿戴SoC'],c:['自研核'],r:['Wi-Fi','蓝牙'],
+   s:'A 系列 / M 系列 / W 系列',m:'A19 Pro / M5 / W3 / U2',
+   f:'自研 Apple Silicon CPU/GPU/NPU，A 系列用于 iPhone、M 系列用于 Mac/iPad、W/U 系列用于手表与超宽带；不对外供货。'},
+
+  // ===== 应用处理器 =====
+  {v:'英伟达',e:'NVIDIA',u:'https://www.nvidia.com',region:'美国',t:['应用处理器','AI视觉SoC','车规SoC'],c:['A72','A76','Neoverse'],r:['无'],
+   s:'Jetson / DRIVE',m:'Jetson Orin NX / AGX Orin(12×A78AE) / Jetson Thor / DRIVE Thor',
+   f:'Jetson 为边缘 AI/机器人主流平台；Thor 采用 14 核 Neoverse-V3AE + Blackwell GPU，最高 2070 FP4 TFLOPS；CUDA 生态护城河极深。'},
+  {v:'三星',e:'Samsung',u:'https://www.samsung.com',region:'韩国',t:['应用处理器'],c:['A53','A55','A72','A76','自研核','M55/M85'],r:['蜂窝','Wi-Fi','蓝牙'],
+   s:'Exynos',m:'Exynos 2500 / 1480 / W1000 / Auto V920',
+   f:'自研 Exynos 应用处理器，旗舰采用 Cortex-X4/A720/A520 或自研 C1；车规 Exynos Auto V920 面向数字座舱。'},
+  {v:'安谋科技',e:'Arm Ltd.',u:'https://www.arm.com',region:'欧洲',t:['CPU IP'],c:['M0/M0+','M3','M4','M7','M23/M33','M55/M85','A53','A55','A72','A76','Neoverse'],r:['无'],
+   s:'Cortex / Neoverse / Ethos',m:'Cortex-M85 / M55 / A78 / Neoverse V3 / Ethos-U NPU',
+   f:'全球 MCU/AP CPU IP 霸主，Cortex-M/A/R 与 Neoverse 全系授权；几乎每家 MCU 厂商都基于其 IP；不卖成品芯片。'},
+
+  // ===== AI 视觉 / 车规 SoC =====
+  {v:'博世',e:'Bosch',u:'https://www.bosch-mobility.com',region:'欧洲',t:['车规SoC'],c:['自研核'],r:['无'],
+   s:'ADAS Integration Platform / 雷达 SoC',m:'ADAS 域控平台(10–1000 TOPS) / SX600 雷达 SoC',
+   f:'Tier1 系统方案商，ADAS 平台采用多 SoC 方案（芯片来自不同厂商），自研内容是平台集成与软件；另有 77GHz 雷达 SoC。'},
+  {v:'Mobileye',e:'Mobileye (Intel)',u:'https://www.mobileye.com',region:'以色列',t:['AI视觉SoC','车规SoC'],c:['自研核'],r:['无'],
+   s:'EyeQ',m:'EyeQ6 High(34 DL TOPS) / EyeQ6 Lite(5 TOPS) / EyeQ5',
+   f:'视觉 ADAS SoC 龙头，EyeQ6 采用 MIPS I6500 架构（非 Cortex-A），下一代已授权 RISC-V；配套 REM 众包地图与 SuperVision 方案。'},
+  {v:'超威半导体',e:'AMD (含 Xilinx)',u:'https://www.amd.com',region:'美国',t:['应用处理器','车规SoC','FPGA+SoC'],c:['A53','A55','A72','A76'],r:['无'],
+   s:'Zynq / Versal',m:'Zynq 7000(A9) / UltraScale+ MPSoC(A53) / Versal AI Edge(A72) / Versal Prime Gen2(A78AE)',
+   f:'FPGA+SoC 自适应计算龙头；Zynq 集成 Cortex-A9/A53 + FPGA；Versal 集成 AI 引擎与 A72/A78AE，面向工业视觉与车规 ADAS。'},
+  {v:'英特尔 / Altera',e:'Intel / Altera',u:'https://www.altera.com',region:'美国',t:['应用处理器','FPGA+SoC'],c:['A53','A55','A72','A76'],r:['无'],
+   s:'Agilex / Cyclone / Arria',m:'Agilex 7 SoC(A53×4) / Agilex 5(A76+A55) / Cyclone V SoC(A9)',
+   f:'Altera 已于 2024 年从 Intel 分拆独立；SoC FPGA 集成 Cortex-A53/A76 + FPGA 逻辑，面向数据中心加速、雷达、机器视觉。'},
+  {v:'SiFive',e:'SiFive',u:'https://www.sifive.com',region:'美国',t:['CPU IP'],c:['RISC-V'],r:['无'],
+   s:'Performance / Intelligence / Essential',m:'P870 / P870-D / P870-A(车规) / X390 / U74',
+   f:'RISC-V IP 龙头，P870 为 6 发射乱序、支持 32 核集群，P870-A 为车规版；出售 IP 授权而非成品 MCU。'},
+  {v:'GreenWaves',e:'GreenWaves Technologies',u:'https://greenwaves-technologies.com',region:'欧洲',t:['应用处理器'],c:['RISC-V'],r:['无'],
+   s:'GAP',m:'GAP9 / GAP8',
+   f:'法国厂商，GAP9 为 10 核 RISC-V（1 控制核 + 9 计算核）+ NE16 NPU，超低功耗边缘 AI，面向助听/ANC/可穿戴传感。'},
+
+];
+
+const TYPES=['通用MCU','车规MCU','无线SoC','音频/穿戴SoC','应用处理器','AI视觉SoC','车规SoC','FPGA+SoC','CPU IP'];
+const CORES=['M0/M0+','M3','M4','M7','M23/M33','M55/M85','A53','A55','A72','A76','Neoverse','RISC-V','自研核','无核/射频收发'];
+const RFS=['无','Wi-Fi','蓝牙','Zigbee/Thread','2.4G私有','蜂窝','GNSS','LoRa/Sub-GHz'];
+const REGIONS=['美国','欧洲','日本','韩国','中国台湾','以色列'];
+
+const state={q:'',t:new Set(),c:new Set(),r:new Set(),region:new Set()};
+const tagClass=x=>x==='RISC-V'?'g':(['A53','A55','A72','A76','Neoverse'].includes(x)?'p':'');
+
+function buildChips(id,list,key){
+  const box=document.getElementById(id);
+  list.forEach(x=>{
+    const b=document.createElement('span');
+    b.className='chip'; b.textContent=x;
+    b.onclick=()=>{ state[key].has(x)?state[key].delete(x):state[key].add(x); b.classList.toggle('on'); render(); };
+    box.appendChild(b);
+  });
+}
+function match(set,arr){ return !set.size || arr.some(x=>set.has(x)); }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function render(){
+  const q=state.q.trim().toLowerCase();
+  const rows=DATA.filter(d=>{
+    if(q && !(d.v+d.e+d.s+d.m+d.f+d.region+d.t.join()+d.c.join()+d.r.join()).toLowerCase().includes(q)) return false;
+    return match(state.t,d.t)&&match(state.c,d.c)&&match(state.r,d.r)&&( !state.region.size||state.region.has(d.region) );
+  });
+  document.getElementById('tb').innerHTML=rows.map(d=>`<tr>
+    <td class="vendor" data-l="厂商"><a href="${d.u}" target="_blank" rel="noopener">${esc(d.v)}<span class="en">${esc(d.e)}</span></a></td>
+    <td class="region" data-l="地区">${esc(d.region)}</td>
+    <td class="type" data-l="类型">${d.t.map(esc).join('<br>')}</td>
+    <td class="models" data-l="型号"><b>${esc(d.s)}</b><br>${esc(d.m)}</td>
+    <td data-l="内核">${d.c.map(x=>`<span class="tag ${tagClass(x)}">${esc(x)}</span>`).join('')}</td>
+    <td data-l="射频">${d.r.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</td>
+    <td class="feature" data-l="特点">${esc(d.f)}${d.w?`<span class="warn">${esc(d.w)}</span>`:''}</td>
+    <td class="site" data-l="官网"><a href="${d.u}" target="_blank" rel="noopener">官网 ↗</a></td>
+  </tr>`).join('');
+  document.getElementById('empty').style.display=rows.length?'none':'block';
+  document.getElementById('count').textContent=`显示 ${rows.length} / ${DATA.length} 家厂商`;
+}
+
+buildChips('f-type',TYPES,'t');
+buildChips('f-core',CORES,'c');
+buildChips('f-rf',RFS,'r');
+buildChips('f-region',REGIONS,'region');
+document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value;render();});
+document.getElementById('reset').onclick=()=>{
+  state.q=''; state.t.clear(); state.c.clear(); state.r.clear(); state.region.clear();
+  document.getElementById('q').value='';
+  document.querySelectorAll('.chip.on').forEach(b=>b.classList.remove('on'));
+  render();
+};
+render();
+</script>
+</body>
+</html>
