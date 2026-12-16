@@ -2,6 +2,16 @@
 (function () {
   'use strict';
 
+  // 以 assets/engine.js 的位置反推站点根目录，页面放在任意子目录都能正确取数与跳转
+  const BASE = (function () {
+    try {
+      const s = document.currentScript;
+      if (s && s.src) return new URL('../', s.src).href;
+    } catch (e) {}
+    return '';
+  })();
+  function resolve(p) { return BASE ? new URL(p, BASE).href : p; }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, c =>
       ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -44,7 +54,7 @@
         if (!item.u) return `<span style="color:var(--muted)">${esc(item.v)}<span class="en">${esc(item.e || '')}</span></span>`;
         return `<a href="${esc(item.u)}" target="_blank" rel="noopener">${esc(item.v)}<span class="en">${esc(item.e || '')}</span></a>`;
       case 'site':
-        if (!item.u) return '<span style="color:var(--muted);font-size:12px">待核实</span>';
+        if (!item.u) return `<span style="color:var(--muted);font-size:12px">${esc(col.emptyText || '待核实')}</span>`;
         return `<a href="${esc(item.u)}" target="_blank" rel="noopener">官网 ↗</a>`;
       case 'models':
         return `<b>${esc(item[col.series] || '')}</b><br>${cell(item, col.key)}`;
@@ -59,12 +69,12 @@
     /* 加载数据源：优先 fetch JSON（数据/前端分离），file:// 被 CORS 拦截时降级到 bundle.js */
     load: async function () {
       try {
-        const r = await fetch('data/catalog.json', { cache: 'no-store' });
+        const r = await fetch(resolve('data/catalog.json'), { cache: 'no-store' });
         if (!r.ok) throw new Error('catalog ' + r.status);
         const meta = await r.json();
         const data = {};
         await Promise.all(meta.map(async c => {
-          const res = await fetch('data/' + c.id + '.json', { cache: 'no-store' });
+          const res = await fetch(resolve('data/' + c.id + '.json'), { cache: 'no-store' });
           if (!res.ok) throw new Error(c.id + ' ' + res.status);
           data[c.id] = await res.json();
         }));
@@ -78,8 +88,11 @@
     mount: function (cfg) {
       const cols = cfg.columns || defaultColumns(cfg);
       const facets = cfg.facets || [];
-      const state = { q: '', f: {} };
+      const groups = cfg.groups || [];
+      const state = { q: '', f: {}, group: null };
       facets.forEach(f => state.f[f.key] = new Set());
+      const chipRefs = [];
+      const groupRefs = [];
 
       // 标题区
       document.getElementById('ttl').textContent = cfg.title;
@@ -88,6 +101,71 @@
       // 表头
       document.getElementById('thead').innerHTML =
         '<tr>' + cols.map(c => `<th style="width:${c.width || 'auto'}">${esc(c.label)}</th>`).join('') + '</tr>';
+
+      // 集团卡片（可选：带 groups 的品类走“集团卡 + 明细表”双层视图）
+      const groupsBox = document.getElementById('groups');
+      const groupTitle = document.getElementById('groupTitle');
+      const listTitle = document.getElementById('listTitle');
+      if (groupsBox && groups.length) {
+        groupsBox.style.display = '';
+        if (groupTitle) groupTitle.style.display = '';
+        if (listTitle) { listTitle.style.display = ''; listTitle.textContent = cfg.listTitle || '品牌检索'; }
+      }
+
+      function syncChips() {
+        chipRefs.forEach(c => c.el.classList.toggle('on', state.f[c.key].has(c.val)));
+        groupRefs.forEach(x => x.el.classList.toggle('active', state.group === x.g));
+      }
+
+      function buildGroups() {
+        if (!groupsBox) return;
+        groups.forEach(g => {
+          const card = document.createElement('div');
+          card.className = 'gcard';
+          const top = document.createElement('div');
+          top.className = 'gcard-top';
+          const nm = document.createElement('b'); nm.textContent = g.name; top.appendChild(nm);
+          if (g.tag) { const tag = document.createElement('span'); tag.className = 'gtag'; tag.textContent = g.tag; top.appendChild(tag); }
+          if (g.hq) { const hq = document.createElement('span'); hq.className = 'ghq'; hq.textContent = g.hq; top.appendChild(hq); }
+          card.appendChild(top);
+
+          const bwrap = document.createElement('div');
+          bwrap.className = 'gbrands';
+          (g.brands || []).forEach(b => {
+            const c = document.createElement('span');
+            c.className = 'gbrand'; c.textContent = b;
+            c.onclick = ev => {
+              if (ev && ev.stopPropagation) ev.stopPropagation();
+              state.group = g; state.q = b;
+              const qi = document.getElementById('q'); if (qi) qi.value = b;
+              syncChips(); render();
+            };
+            bwrap.appendChild(c);
+          });
+          card.appendChild(bwrap);
+
+          if (g.listed) { const r = document.createElement('div'); r.className = 'gmeta'; r.innerHTML = `<b>上市平台：</b>${esc(g.listed)}`; card.appendChild(r); }
+          if (g.jvs) { const r = document.createElement('div'); r.className = 'gmeta'; r.innerHTML = `<b>合资 / 生态：</b>${esc(g.jvs)}`; card.appendChild(r); }
+          if (g.note) { const r = document.createElement('div'); r.className = 'gnote'; r.textContent = g.note; card.appendChild(r); }
+          if (g.w) { const r = document.createElement('div'); r.className = 'gwarn'; r.textContent = '注意：' + g.w; card.appendChild(r); }
+
+          const foot = document.createElement('div');
+          foot.className = 'gfoot';
+          if (g.u) {
+            foot.innerHTML = `<a href="${esc(g.u)}" target="_blank" rel="noopener">官网 ↗</a>`;
+            const la = foot.querySelector ? foot.querySelector('a') : null;
+            if (la) la.onclick = ev => { if (ev && ev.stopPropagation) ev.stopPropagation(); };
+          } else {
+            foot.innerHTML = '<span class="gmuted">官网待核实</span>';
+          }
+          card.appendChild(foot);
+
+          card.onclick = () => { state.group = (state.group === g ? null : g); syncChips(); render(); };
+          groupsBox.appendChild(card);
+          groupRefs.push({ g, el: card });
+        });
+      }
+      buildGroups();
 
       // 筛选按钮
       facets.forEach(facet => {
@@ -105,10 +183,11 @@
           b.onclick = () => {
             const s = state.f[facet.key];
             s.has(v) ? s.delete(v) : s.add(v);
-            b.classList.toggle('on');
+            syncChips();
             render();
           };
           chips.appendChild(b);
+          chipRefs.push({ key: facet.key, val: v, el: b });
         });
         box.appendChild(chips);
         document.getElementById('filters').appendChild(box);
@@ -123,7 +202,9 @@
       function render() {
         const q = state.q.trim().toLowerCase();
         const keys = cfg.searchKeys || ['v', 'e', 's', 'm', 'f'];
+        const groupSet = state.group ? new Set(state.group.brands || []) : null;
         const rows = cfg.items.filter(item => {
+          if (groupSet && !groupSet.has(item.v)) return false;
           if (q) {
             const hay = keys.map(k => Array.isArray(item[k]) ? item[k].join(' ') : (item[k] || '')).join(' ').toLowerCase();
             if (!hay.includes(q)) return false;
@@ -136,15 +217,17 @@
           ).join('') + '</tr>'
         ).join('');
         document.getElementById('empty').style.display = rows.length ? 'none' : 'block';
-        document.getElementById('count').textContent = `显示 ${rows.length} / ${cfg.items.length} 条记录`;
+        document.getElementById('count').textContent =
+          `显示 ${rows.length} / ${cfg.items.length} 条记录` + (state.group ? ` · 集团：${state.group.name}` : '');
       }
 
       document.getElementById('q').addEventListener('input', e => { state.q = e.target.value; render(); });
       document.getElementById('reset').onclick = () => {
         state.q = '';
+        state.group = null;
         Object.values(state.f).forEach(s => s.clear());
         document.getElementById('q').value = '';
-        document.querySelectorAll('.chip.on').forEach(b => b.classList.remove('on'));
+        syncChips();
         render();
       };
       render();
@@ -157,7 +240,7 @@
       catalog.forEach(c => {
         const a = document.createElement('a');
         a.className = 'cat';
-        a.href = 'view.html?cat=' + encodeURIComponent(c.id);
+        a.href = resolve('pages/view.html?cat=' + encodeURIComponent(c.id));
         const count = (dataMap[c.id] || {}).items?.length || 0;
         total += count;
         a.innerHTML = `<div class="cat-top"><span class="cat-icon">${c.icon || '📦'}</span>

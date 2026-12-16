@@ -4,19 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>检索 · q_check_sys</title>
-<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="../assets/app.css?v=3">
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
+    <a class="back-btn" href="../index.html" title="返回首页" aria-label="返回首页">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
     <div class="brand">q_check_sys<span>统一元件 / 厂商检索系统</span></div>
-    <a href="index.html">← 返回首页</a>
   </div>
 
   <header>
     <h1 id="ttl">加载中…</h1>
     <p id="desc"></p>
   </header>
+
+  <div class="section-title" id="groupTitle" style="display:none">集团档案 <span class="hint">点击卡片筛选旗下品牌 · 点击品牌胶囊直达</span></div>
+  <div class="grid groups" id="groups" style="display:none"></div>
+
+  <div class="section-title" id="listTitle" style="display:none">品牌检索</div>
 
   <div class="panel">
     <input id="q" type="search" placeholder="搜索厂商 / 系列 / 型号 / 特点…" autocomplete="off">
@@ -39,8 +46,8 @@
   <footer id="foot"></footer>
 </div>
 
-<script src="data/bundle.js"></script>
-<script src="assets/engine.js"></script>
+<script src="../data/bundle.js?v=3"></script>
+<script src="../assets/engine.js?v=3"></script>
 <script>
 (async function () {
   const id = new URLSearchParams(location.search).get('cat') || 'mcu_cn';
@@ -49,7 +56,7 @@
   const cfg = data[id];
   if (!cfg) {
     document.getElementById('ttl').textContent = '未找到品类：' + id;
-    document.getElementById('desc').innerHTML = '请从 <a href="index.html">首页</a> 选择已有检索表。';
+    document.getElementById('desc').innerHTML = '请从 <a href="../index.html">首页</a> 选择已有检索表。';
     return;
   }
   document.title = cfg.title + ' · q_check_sys';

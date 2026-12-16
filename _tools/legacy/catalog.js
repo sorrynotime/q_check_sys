@@ -22,6 +22,6 @@ window.QCATALOG = [
     icon: '🎮',
     desc: '国内外 RC 发射机厂商，按地区 / 定位 / 空口协议 / 固件生态筛选，含在售状态与官网',
     facets: ['地区', '定位', '空口协议', '固件生态'],
-    note: 'SBUS/CRSF/PPM 是输出总线协议而非空口协议；Graupner/Hitec/Walkera 属库存或退出状态'
+    note: 'SBUS/CRSF/PPM 是输出总线协议而非空口协议；ImmersionRC 为高频头模块厂（非整机厂）；Graupner/Hitec/Walkera 属库存或退出状态'
   }
 ];

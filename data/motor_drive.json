@@ -1,0 +1,1322 @@
+{
+  "title": "电机驱动 / 电调厂商检索",
+  "desc": "单一品类 · RC/FPV/工业无人机电调、机器人关节模组、伺服与低压驱动、变频器、两轮车控制器 · 不含上游芯片与整机自研（自研那些先不管）· 按地区 / 赛道 / 形态 / 定位筛选",
+  "icon": "⚙️",
+  "facets": [
+    {
+      "key": "region",
+      "label": "地区",
+      "values": [
+        "中国",
+        "中国香港",
+        "中国台湾",
+        "日本",
+        "美国",
+        "德国",
+        "瑞士",
+        "捷克",
+        "丹麦",
+        "英国",
+        "以色列",
+        "澳大利亚"
+      ]
+    },
+    {
+      "key": "field",
+      "label": "赛道",
+      "values": [
+        "RC 车模 / 船模",
+        "RC 航模",
+        "FPV 穿越机",
+        "工业无人机",
+        "机器人关节模组",
+        "伺服 / 运动控制",
+        "AGV / 移动机器人",
+        "机器人低压驱动",
+        "变频器 / 工业驱动",
+        "两轮车 / 车辆控制器"
+      ]
+    },
+    {
+      "key": "form",
+      "label": "形态",
+      "values": [
+        "电调",
+        "4in1 电调",
+        "一体化动力总成",
+        "关节模组",
+        "伺服驱动器",
+        "步进驱动器",
+        "低压驱动模块",
+        "变频器",
+        "整机控制器"
+      ]
+    },
+    {
+      "key": "tier",
+      "label": "定位",
+      "values": [
+        "高端专业",
+        "主流工业",
+        "性价比",
+        "创客 / 开源",
+        "已退出 / 库存"
+      ]
+    }
+  ],
+  "searchKeys": [
+    "v",
+    "e",
+    "s",
+    "m",
+    "f",
+    "field",
+    "form",
+    "tier",
+    "region"
+  ],
+  "columns": [
+    {
+      "key": "v",
+      "label": "厂商",
+      "width": "150px",
+      "kind": "vendor"
+    },
+    {
+      "key": "region",
+      "label": "地区",
+      "width": "62px"
+    },
+    {
+      "key": "field",
+      "label": "赛道",
+      "width": "150px"
+    },
+    {
+      "key": "form",
+      "label": "形态",
+      "width": "110px"
+    },
+    {
+      "key": "tier",
+      "label": "定位",
+      "width": "82px"
+    },
+    {
+      "key": "m",
+      "label": "代表系列 / 型号",
+      "width": "300px",
+      "kind": "models",
+      "series": "s"
+    },
+    {
+      "key": "f",
+      "label": "特点 / 备注",
+      "kind": "feature",
+      "warn": "w"
+    },
+    {
+      "key": "u",
+      "label": "官网",
+      "width": "72px",
+      "kind": "site"
+    }
+  ],
+  "items": [
+    {
+      "v": "好盈科技 HOBBYWING",
+      "e": "HOBBYWING",
+      "u": "https://www.hobbywing.com",
+      "region": "中国",
+      "field": [
+        "RC 车模 / 船模",
+        "RC 航模",
+        "FPV 穿越机",
+        "工业无人机"
+      ],
+      "form": [
+        "电调",
+        "4in1 电调",
+        "一体化动力总成"
+      ],
+      "tier": "高端专业",
+      "s": "XeRun / EzRun / XRotor / SeaKing",
+      "m": "XR10 Pro G3 / XR8 Plus G2S / XRotor Micro 60A 4in1 / X9 动力系统",
+      "f": "RC 无刷动力全球龙头：2024 年竞技车模动力全球份额约 23%；车/船/空模电调、FPV 4in1、植保与物流无人机高压电调、一体化动力总成全覆盖，并向 eVTOL 与个人出行延伸。",
+      "w": "既是品牌厂也是 ODM 厂（为三瑞智能等代工电调）。"
+    },
+    {
+      "v": "三瑞智能 T-MOTOR / CubeMars",
+      "e": "T-MOTOR / CubeMars",
+      "u": "https://www.tmotor.com",
+      "region": "中国",
+      "field": [
+        "FPV 穿越机",
+        "工业无人机",
+        "机器人关节模组"
+      ],
+      "form": [
+        "电调",
+        "4in1 电调",
+        "一体化动力总成",
+        "关节模组"
+      ],
+      "tier": "高端专业",
+      "s": "F / U / CubeMars AK·RI",
+      "m": "F60 Pro V 电机 / F55A Pro II 4in1 电调 / U15II 动力套装 / CubeMars AK80-9 关节模组",
+      "f": "无人机电机与动力系统头部（2024 年全球份额约 7.1%，仅次于自研自供的大疆），FPV 电机/4in1 电调、工业动力套装、CubeMars 机器人关节执行器三线并行。",
+      "w": "电调过半依赖 ODM 伙伴（好盈为其第一大 ODM 供应商）；CubeMars 是其机器人动力子品牌。"
+    },
+    {
+      "v": "飞盈佳乐 Flycolor",
+      "e": "Flycolor",
+      "u": "https://www.flycolor.net",
+      "region": "中国",
+      "field": [
+        "RC 车模 / 船模",
+        "RC 航模",
+        "FPV 穿越机",
+        "工业无人机"
+      ],
+      "form": [
+        "电调",
+        "4in1 电调"
+      ],
+      "tier": "性价比",
+      "s": "X-Cross / FlyDragon / SeaDragon",
+      "m": "X-Cross 60A 4in1 / FlyDragon 150A HV / SeaDragon 150A 船模电调",
+      "f": "2009 年起专注无刷电调（3A–300A），同时做工业控制器（0.8–1600V、0.3–200kW）：FPV 4in1、植保高压、车船空模全覆盖，价格亲民并承接 OEM。"
+    },
+    {
+      "v": "中特威 ZTW",
+      "e": "ZTW",
+      "u": "http://ztwoem.com",
+      "region": "中国",
+      "field": [
+        "RC 车模 / 船模",
+        "RC 航模",
+        "工业无人机"
+      ],
+      "form": [
+        "电调"
+      ],
+      "tier": "性价比",
+      "s": "Skyhawk / Beast / Seal",
+      "m": "Skyhawk 160A HV / Beast PRO 220A G2 / Seal 300A G2",
+      "f": "2007 年成立，深圳老牌无刷电调厂：车/船/空模 + 无人机 + 工业，ZTW App 支持蓝牙调参与固件升级，OEM/ODM 业务活跃。"
+    },
+    {
+      "v": "银燕 EMAX",
+      "e": "EMAX",
+      "u": "https://www.emaxmodel.com",
+      "region": "中国",
+      "field": [
+        "FPV 穿越机",
+        "RC 航模"
+      ],
+      "form": [
+        "电调",
+        "4in1 电调"
+      ],
+      "tier": "性价比",
+      "s": "Bullet / Hawk / BLHeli 4in1",
+      "m": "Bullet 30A / Hawk 5 飞控 / BLHeli_S 45A 4in1",
+      "f": "入门 FPV 与航模动力品牌，电调/电机/飞控套装齐全，主打低价高性价比。"
+    },
+    {
+      "v": "iFlight 翼飞",
+      "e": "iFlight",
+      "u": "https://www.iflight-rc.com",
+      "region": "中国",
+      "field": [
+        "FPV 穿越机"
+      ],
+      "form": [
+        "4in1 电调"
+      ],
+      "tier": "性价比",
+      "s": "Blitz / SucceX",
+      "m": "Blitz F7 45A 4in1 / SucceX-E 45A 4in1",
+      "f": "穿越机整机与配件品牌，Blitz / SucceX 4in1 电调与飞控套装出货量大。"
+    },
+    {
+      "v": "SpeedyBee",
+      "e": "SpeedyBee",
+      "u": "https://www.speedybee.com",
+      "region": "中国",
+      "field": [
+        "FPV 穿越机"
+      ],
+      "form": [
+        "4in1 电调"
+      ],
+      "tier": "性价比",
+      "s": "BLS / Mini",
+      "m": "BLS 50A 4in1 / BLS 55A 4in1",
+      "f": "飞控/电调套装性价比代表，手机 App 调参体验好，入门到进阶 FPV 常用。"
+    },
+    {
+      "v": "Holybro",
+      "e": "Holybro",
+      "u": "https://holybro.com",
+      "region": "中国",
+      "field": [
+        "FPV 穿越机",
+        "工业无人机"
+      ],
+      "form": [
+        "4in1 电调",
+        "电调"
+      ],
+      "tier": "高端专业",
+      "s": "Tekko32",
+      "m": "Tekko32 F4 45A 4in1 / Tekko32 F4 65A",
+      "f": "Pixhawk 生态核心配套厂，Tekko32 系列 4in1 电调兼容 ArduPilot/PX4，兼顾 FPV 与工业无人机。"
+    },
+    {
+      "v": "HGLRC",
+      "e": "HGLRC",
+      "u": "https://www.hglrc.com",
+      "region": "中国",
+      "field": [
+        "FPV 穿越机"
+      ],
+      "form": [
+        "4in1 电调"
+      ],
+      "tier": "性价比",
+      "s": "Zeus / Forward",
+      "m": "Zeus 45A 4in1 / Forward 60A 4in1",
+      "f": "FPV 整机与塔式套装品牌，电调以 4in1、飞控叠层为主。"
+    },
+    {
+      "v": "Castle Creations",
+      "e": "Castle Creations",
+      "u": "https://www.castlecreations.com",
+      "region": "美国",
+      "field": [
+        "RC 车模 / 船模",
+        "RC 航模"
+      ],
+      "form": [
+        "电调"
+      ],
+      "tier": "高端专业",
+      "s": "Mamba / Cobra / Phoenix Edge",
+      "m": "Mamba Monster X 8S / Cobra 8 / Phoenix Edge 160 HV",
+      "f": "北美高端车模/航模电调标杆，强在数据记录、有感无刷兼容与高压直升机定速。"
+    },
+    {
+      "v": "Tekin",
+      "e": "Tekin",
+      "u": "https://www.teamtekin.com",
+      "region": "美国",
+      "field": [
+        "RC 车模 / 船模"
+      ],
+      "form": [
+        "电调"
+      ],
+      "tier": "高端专业",
+      "s": "RX / RSX",
+      "m": "RX8 / RX4 / RSX Pro",
+      "f": "美国竞赛车模电调品牌，1/8、1/10 越野与房车赛场常见。"
+    },
+    {
+      "v": "天蝎星 Scorpion",
+      "e": "Scorpion Power System",
+      "u": "https://www.scorpionsystem.com",
+      "region": "中国香港",
+      "field": [
+        "RC 航模",
+        "工业无人机"
+      ],
+      "form": [
+        "电调"
+      ],
+      "tier": "高端专业",
+      "s": "Tribunus",
+      "m": "Tribunus II 12S 200A / Tribunus 06-120A",
+      "f": "香港品牌，大功率空模/直升机无刷电机与 Tribunus 电调，兼顾无人机动力。"
+    },
+    {
+      "v": "Kontronik",
+      "e": "Kontronik",
+      "u": "https://www.kontronik.com",
+      "region": "德国",
+      "field": [
+        "RC 航模"
+      ],
+      "form": [
+        "电调"
+      ],
+      "tier": "高端专业",
+      "s": "KOSMIK / JIVE / KOLIBRI",
+      "m": "KOSMIK 250 HV / JIVE PRO 120+",
+      "f": "德国高端空模/直升机无刷电调与电机，BEC 与定速性能口碑好。"
+    },
+    {
+      "v": "Jeti Model",
+      "e": "Jeti Model",
+      "u": "https://www.jetimodel.com",
+      "region": "捷克",
+      "field": [
+        "RC 航模"
+      ],
+      "form": [
+        "电调"
+      ],
+      "tier": "高端专业",
+      "s": "Mezon",
+      "m": "Mezon 165 OPTO / Mezon 130",
+      "f": "捷克高端 RC 品牌，Mezon 系列电调与 Duplex 遥测生态配套（遥控器见 rc_tx 品类）。"
+    },
+    {
+      "v": "MGM Compro",
+      "e": "MGM Compro",
+      "u": "https://www.mgm-compro.com",
+      "region": "捷克",
+      "field": [
+        "RC 航模",
+        "工业无人机"
+      ],
+      "form": [
+        "电调"
+      ],
+      "tier": "高端专业",
+      "s": "X-Series / TMM",
+      "m": "X2-Series 250A / TMM 14063-3",
+      "f": "捷克产高压大电流无刷电调，用于大型航模与工业/无人机动力。"
+    },
+    {
+      "v": "Hacker Motor",
+      "e": "Hacker Motor",
+      "u": "https://www.hacker-motor.com",
+      "region": "德国",
+      "field": [
+        "RC 航模"
+      ],
+      "form": [
+        "电调"
+      ],
+      "tier": "高端专业",
+      "s": "Master SPIN / X-Series",
+      "m": "Master SPIN 200 Pro / X-Series 150",
+      "f": "德国电机+电调套装品牌，空模/直升机/滑翔机动力系统。"
+    },
+    {
+      "v": "APD (Advanced Power Drives)",
+      "e": "APD",
+      "u": "",
+      "region": "澳大利亚",
+      "field": [
+        "工业无人机"
+      ],
+      "form": [
+        "电调"
+      ],
+      "tier": "高端专业",
+      "s": "P 系列",
+      "m": "高压大电流无人机电调",
+      "f": "澳洲无人机高压电调厂商，面向行业无人机与 eVTOL 动力系统。",
+      "w": "官网与具体型号待核实。"
+    },
+    {
+      "v": "Novak",
+      "e": "Novak Electronics",
+      "u": "",
+      "region": "美国",
+      "field": [
+        "RC 车模 / 船模"
+      ],
+      "form": [
+        "电调"
+      ],
+      "tier": "已退出 / 库存",
+      "s": "GTB / Havoc",
+      "m": "GTB 2 / Havoc Pro SC",
+      "f": "美国老牌车模电调厂商，经典 GTB/Havoc 系列；2015 年前后停业，现仅二手市场。",
+      "w": "品牌已停业，仅作历史参考；官网待核实。"
+    },
+    {
+      "v": "达妙科技 DM",
+      "e": "DAMIAO",
+      "u": "https://www.dmbot.cn",
+      "region": "中国",
+      "field": [
+        "机器人关节模组"
+      ],
+      "form": [
+        "关节模组",
+        "伺服驱动器"
+      ],
+      "tier": "性价比",
+      "s": "DM-J / DM-H / DM-D",
+      "m": "DM-J4310-2EC / DM-J8009-2EC / DM-J10422P-2EC / DM-H65",
+      "f": "大疆前工程师 2019 年创办，自研 DM40/60/80/100 驱动方案 + 关节电机、谐波关节、轮毂/云台电机；支持 MIT 与位速混控，CAN + UART 调参，配套上位机调试软件；机械狗、机械臂、RoboMaster 与开源人形常用。",
+      "w": "主打高性价比（关节模组数百至千元级起），超大扭矩重载型号相对少。"
+    },
+    {
+      "v": "灵足时代 RobStride",
+      "e": "RobStride",
+      "u": "https://www.robstride.com",
+      "region": "中国",
+      "field": [
+        "机器人关节模组"
+      ],
+      "form": [
+        "关节模组"
+      ],
+      "tier": "高端专业",
+      "s": "RobStride / EduLite",
+      "m": "RobStride 01 / 02 / 03 / 04 / 05 / 06",
+      "f": "2023 年成立，创始团队来自小米机器人；标准化准直驱一体化关节（8 款），国内近半具身智能整机厂为客户，走量产降本路线。"
+    },
+    {
+      "v": "脉塔智能 MyActuator",
+      "e": "MyActuator",
+      "u": "https://www.myactuator.com",
+      "region": "中国",
+      "field": [
+        "机器人关节模组"
+      ],
+      "form": [
+        "关节模组",
+        "一体化动力总成"
+      ],
+      "tier": "主流工业",
+      "s": "RMD-X / RMD-L / RMD-H",
+      "m": "RMD-X6 / RMD-X8 Pro / RMD-L 系列",
+      "f": "2020 年成立，行星/谐波/摆线/直驱与无框力矩全栈自研，关节模组与一体化执行器覆盖机械臂、AGV、人形与外骨骼。"
+    },
+    {
+      "v": "本末科技",
+      "e": "Direct Drive Tech",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "机器人关节模组"
+      ],
+      "form": [
+        "关节模组"
+      ],
+      "tier": "主流工业",
+      "s": "HMD-P / 直驱模组",
+      "m": "HMD-P 系列一体化关节 / 直驱动力模组",
+      "f": "直驱电机技术起家，做直驱动力模组、具身关节模组与无框/空心杯电机，同时做机器人本体（刑天/D1）。",
+      "w": "官网待核实。"
+    },
+    {
+      "v": "高擎动力 HighTorque",
+      "e": "HighTorque",
+      "u": "https://www.hightorque.cn",
+      "region": "中国",
+      "field": [
+        "机器人关节模组"
+      ],
+      "form": [
+        "关节模组"
+      ],
+      "tier": "性价比",
+      "s": "行星关节 / Mini Pi",
+      "m": "行星关节模组 / OpenArm 机械臂",
+      "f": "全栈自研关节模组（行星系列已规模化量产）与小型人形/机械臂平台，支持 CAN-FD/CAN/485，教育与科研市场活跃。"
+    },
+    {
+      "v": "钛虎机器人",
+      "e": "Ti5 Robot",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "机器人关节模组"
+      ],
+      "form": [
+        "关节模组"
+      ],
+      "tier": "主流工业",
+      "s": "Lite-1",
+      "m": "Lite-1 系列（外径 40–80mm）",
+      "f": "2020 年成立，轻量化一体化关节：驱控板与编码器一体设计、双编码器、整机部件精简至 6 个，2026 年发布 Lite-1 五规格。",
+      "w": "官网待核实。"
+    },
+    {
+      "v": "零差云控 ZeroErr",
+      "e": "ZeroErr",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "机器人关节模组",
+        "伺服 / 运动控制"
+      ],
+      "form": [
+        "关节模组",
+        "伺服驱动器"
+      ],
+      "tier": "高端专业",
+      "s": "eRob",
+      "m": "eRob 70 / eRob 80 / eRob 110 / eRob 142",
+      "f": "中空一体化关节模组（无框电机+减速器+双编码器+驱动器），支持 CAN/EtherCAT，另有伺服驱动与运动控制产品。",
+      "w": "官网待核实。"
+    },
+    {
+      "v": "清能德创",
+      "e": "Tsino Dynatron",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "机器人关节模组",
+        "伺服 / 运动控制"
+      ],
+      "form": [
+        "伺服驱动器"
+      ],
+      "tier": "主流工业",
+      "s": "CoolDrive",
+      "m": "CoolDrive 机器人伺服驱动器系列",
+      "f": "2012 年成立，机器人专用伺服驱动器代表厂商，CoolDrive 系列用于工业/协作机器人，支持 EtherCAT。",
+      "w": "官网与具体型号待核实。"
+    },
+    {
+      "v": "巨蟹智能",
+      "e": "Juxie Intelligent",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "机器人关节模组"
+      ],
+      "form": [
+        "关节模组",
+        "伺服驱动器"
+      ],
+      "tier": "主流工业",
+      "s": "谐波关节模组",
+      "m": "人形关节模组 / 微型低压驱动器",
+      "f": "无锡厂商，谐波减速机+集成编码器+微型低压驱动器+一体化关节全栈，已获人形客户千万元级订单。",
+      "w": "官网待核实。"
+    },
+    {
+      "v": "环动科技",
+      "e": "HuanDong Tech",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "机器人关节模组"
+      ],
+      "form": [
+        "关节模组"
+      ],
+      "tier": "主流工业",
+      "s": "一体化关节",
+      "m": "峰值扭矩 1.8–500N·m 关节模组",
+      "f": "传动龙头背景，行星/谐波/摆线一体化关节模组（电机+减速器+编码器+驱动器），强调模块化定制。",
+      "w": "官网待核实。"
+    },
+    {
+      "v": "微悍动力",
+      "e": "Weihan Power",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "机器人关节模组"
+      ],
+      "form": [
+        "关节模组"
+      ],
+      "tier": "主流工业",
+      "s": "谐波关节模组",
+      "m": "谐波关节模组",
+      "f": "睿尔曼智能全资子公司，高功率密度关节模组与谐波减速器，江苏基地年产规划 5 万台。",
+      "w": "官网待核实。"
+    },
+    {
+      "v": "卓誉电气",
+      "e": "Zhuoyu Electric",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "机器人关节模组",
+        "伺服 / 运动控制"
+      ],
+      "form": [
+        "关节模组",
+        "伺服驱动器"
+      ],
+      "tier": "性价比",
+      "s": "力矩电机 / 关节模组",
+      "m": "交/直流力矩电机与一体化关节",
+      "f": "苏州厂商，自研力矩电机+编码器+驱动器，做全系列关节模组、直线执行器与特种定制。",
+      "w": "官网待核实。"
+    },
+    {
+      "v": "兆威机电",
+      "e": "Zhaowei",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "机器人关节模组"
+      ],
+      "form": [
+        "关节模组"
+      ],
+      "tier": "主流工业",
+      "s": "微型传动 / 灵巧手",
+      "m": "微型关节模组 / 灵巧手驱动模组",
+      "f": "微型传动与微型驱动系统上市公司，做灵巧手、微型关节模组与薄型驱动单元。",
+      "w": "官网待核实。"
+    },
+    {
+      "v": "汇川技术 Inovance",
+      "e": "Inovance",
+      "u": "https://www.inovance.com",
+      "region": "中国",
+      "field": [
+        "伺服 / 运动控制",
+        "变频器 / 工业驱动",
+        "AGV / 移动机器人"
+      ],
+      "form": [
+        "伺服驱动器",
+        "变频器",
+        "低压驱动模块"
+      ],
+      "tier": "高端专业",
+      "s": "SV660 / IS620 / MD500",
+      "m": "SV660N 伺服驱动器 / MD520 变频器 / 低压伺服",
+      "f": "国产工控龙头：通用伺服与低压变频国内份额第一，伺服+变频+运动控制+机器人核心部件全覆盖。"
+    },
+    {
+      "v": "埃斯顿 Estun",
+      "e": "Estun",
+      "u": "https://www.estun.com",
+      "region": "中国",
+      "field": [
+        "伺服 / 运动控制"
+      ],
+      "form": [
+        "伺服驱动器"
+      ],
+      "tier": "主流工业",
+      "s": "ProNet / ED3L",
+      "m": "ProNet 系列伺服驱动器 / ED3L",
+      "f": "国产工业机器人+伺服双龙头，伺服系统既配套自家机器人也对外销售。"
+    },
+    {
+      "v": "雷赛智能 Leadshine",
+      "e": "Leadshine",
+      "u": "https://www.leadshine.com",
+      "region": "中国",
+      "field": [
+        "伺服 / 运动控制",
+        "AGV / 移动机器人",
+        "机器人关节模组"
+      ],
+      "form": [
+        "步进驱动器",
+        "伺服驱动器",
+        "关节模组"
+      ],
+      "tier": "主流工业",
+      "s": "DM / L / 关节模组",
+      "m": "DM 系列步进驱动器 / L7 系列交流伺服 / 机器人关节模组",
+      "f": "步进驱动起家，步进/伺服/运动控制全布局，近年切入人形机器人关节与灵巧手驱动。"
+    },
+    {
+      "v": "步科 Kinco",
+      "e": "Kinco",
+      "u": "https://www.kinco.cn",
+      "region": "中国",
+      "field": [
+        "AGV / 移动机器人",
+        "伺服 / 运动控制",
+        "机器人关节模组"
+      ],
+      "form": [
+        "伺服驱动器",
+        "低压驱动模块",
+        "关节模组"
+      ],
+      "tier": "主流工业",
+      "s": "FD / CD / MD",
+      "m": "FD1x5 低压伺服驱动器 / CD 系列伺服 / 一体化关节",
+      "f": "低压伺服与 AGV 驱动龙头（轮毂/舵轮驱动方案），HMI+PLC+伺服一体化，近年布局机器人关节模组。"
+    },
+    {
+      "v": "禾川科技 HCFA",
+      "e": "HCFA",
+      "u": "https://www.hcfa.cn",
+      "region": "中国",
+      "field": [
+        "伺服 / 运动控制"
+      ],
+      "form": [
+        "伺服驱动器"
+      ],
+      "tier": "性价比",
+      "s": "SV-X",
+      "m": "SV-X2 / SV-X3 伺服驱动器",
+      "f": "国产伺服性价比代表，伺服+PLC+编码器，主打 3C/锂电/机器人配套。"
+    },
+    {
+      "v": "信捷电气 Xinje",
+      "e": "Xinje",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "伺服 / 运动控制"
+      ],
+      "form": [
+        "伺服驱动器",
+        "步进驱动器"
+      ],
+      "tier": "性价比",
+      "s": "DS5 / DS3",
+      "m": "DS5C 伺服驱动器 / DS3E",
+      "f": "小型 PLC 龙头之一，伺服/步进驱动与 PLC 打包方案性价比高。",
+      "w": "官网与型号待核实。"
+    },
+    {
+      "v": "鸣志电器 MOONS'",
+      "e": "MOONS'",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "伺服 / 运动控制"
+      ],
+      "form": [
+        "步进驱动器",
+        "伺服驱动器"
+      ],
+      "tier": "主流工业",
+      "s": "步进 / M2 伺服",
+      "m": "步进驱动器 / M2 交流伺服",
+      "f": "混合式步进电机与驱动器全球主要厂商，延伸至 AC 伺服与一体化电机。",
+      "w": "官网待核实。"
+    },
+    {
+      "v": "伟创电气 Veichi",
+      "e": "Veichi",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "变频器 / 工业驱动",
+        "伺服 / 运动控制",
+        "机器人关节模组"
+      ],
+      "form": [
+        "变频器",
+        "伺服驱动器",
+        "关节模组"
+      ],
+      "tier": "主流工业",
+      "s": "VF / SD",
+      "m": "SD700 伺服驱动器 / VF 系列变频器",
+      "f": "变频器+伺服+运动控制一体，近两年切入机器人空心杯电机与关节模组。",
+      "w": "官网与型号待核实。"
+    },
+    {
+      "v": "英威腾 INVT",
+      "e": "INVT",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "变频器 / 工业驱动",
+        "伺服 / 运动控制"
+      ],
+      "form": [
+        "变频器",
+        "伺服驱动器"
+      ],
+      "tier": "主流工业",
+      "s": "GD / DA",
+      "m": "GD350 变频器 / DA200 伺服",
+      "f": "国产变频器第二梯队头部，变频器+伺服+电梯/新能源电驱多元布局。",
+      "w": "官网待核实。"
+    },
+    {
+      "v": "蓝海华腾",
+      "e": "V&T",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "变频器 / 工业驱动",
+        "两轮车 / 车辆控制器"
+      ],
+      "form": [
+        "变频器",
+        "整机控制器"
+      ],
+      "tier": "主流工业",
+      "s": "V6 / EV 电控",
+      "m": "V6 系列变频器 / 新能源商用车电机控制器",
+      "f": "深圳上市，低压变频器 + 新能源客车/物流车电机控制器。",
+      "w": "官网待核实。"
+    },
+    {
+      "v": "正弦电气",
+      "e": "Sine Electric",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "变频器 / 工业驱动",
+        "伺服 / 运动控制"
+      ],
+      "form": [
+        "变频器",
+        "伺服驱动器"
+      ],
+      "tier": "性价比",
+      "s": "EM730",
+      "m": "EM730 系列变频器",
+      "f": "深圳上市，低压变频器与伺服系统，面向起重/机床/新能源配套。",
+      "w": "官网待核实。"
+    },
+    {
+      "v": "和利时电机",
+      "e": "Hollysys Electric",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "AGV / 移动机器人",
+        "伺服 / 运动控制"
+      ],
+      "form": [
+        "低压驱动模块",
+        "步进驱动器",
+        "伺服驱动器"
+      ],
+      "tier": "主流工业",
+      "s": "低压伺服 / 步进",
+      "m": "AGV 低压伺服驱动器 / 步进驱动器",
+      "f": "早期步进与低压伺服厂商，做 AGV 与物流设备低压驱动。",
+      "w": "官网待核实。"
+    },
+    {
+      "v": "台达 Delta",
+      "e": "Delta Electronics",
+      "u": "https://www.deltaww.com",
+      "region": "中国台湾",
+      "field": [
+        "伺服 / 运动控制",
+        "变频器 / 工业驱动"
+      ],
+      "form": [
+        "伺服驱动器",
+        "变频器"
+      ],
+      "tier": "主流工业",
+      "s": "ASDA / MS300",
+      "m": "ASDA-B3 伺服 / MS300 变频器",
+      "f": "台系工控龙头，变频器+伺服+PLC 完整，性价比与渠道覆盖强。"
+    },
+    {
+      "v": "安川 Yaskawa",
+      "e": "Yaskawa",
+      "u": "https://www.yaskawa.com",
+      "region": "日本",
+      "field": [
+        "伺服 / 运动控制",
+        "变频器 / 工业驱动"
+      ],
+      "form": [
+        "伺服驱动器",
+        "变频器"
+      ],
+      "tier": "高端专业",
+      "s": "Σ-7 / GA700",
+      "m": "Σ-7 伺服驱动器 / GA700 变频器",
+      "f": "日系伺服与变频标杆，运动控制与机器人配套生态成熟。"
+    },
+    {
+      "v": "三菱电机 Mitsubishi",
+      "e": "Mitsubishi Electric",
+      "u": "https://www.mitsubishielectric.com",
+      "region": "日本",
+      "field": [
+        "伺服 / 运动控制",
+        "变频器 / 工业驱动"
+      ],
+      "form": [
+        "伺服驱动器",
+        "变频器"
+      ],
+      "tier": "高端专业",
+      "s": "MELSERVO / FREQROL",
+      "m": "MELSERVO-J5 / FR-A800",
+      "f": "日系自动化巨头，伺服+变频+PLC 与自家 FA 生态绑定。"
+    },
+    {
+      "v": "松下 Panasonic",
+      "e": "Panasonic",
+      "u": "https://www.panasonic.com",
+      "region": "日本",
+      "field": [
+        "伺服 / 运动控制"
+      ],
+      "form": [
+        "伺服驱动器"
+      ],
+      "tier": "高端专业",
+      "s": "MINAS",
+      "m": "MINAS A6 系列伺服",
+      "f": "日系伺服代表，小型化与高响应见长，3C/半导体设备配套多。"
+    },
+    {
+      "v": "西门子 Siemens",
+      "e": "Siemens",
+      "u": "https://www.siemens.com",
+      "region": "德国",
+      "field": [
+        "伺服 / 运动控制",
+        "变频器 / 工业驱动"
+      ],
+      "form": [
+        "伺服驱动器",
+        "变频器"
+      ],
+      "tier": "高端专业",
+      "s": "SINAMICS",
+      "m": "SINAMICS S210 / V90 / G120",
+      "f": "欧美工控龙头，SINAMICS 驱动系统 + TIA 博途生态，高端装备标配。"
+    },
+    {
+      "v": "倍福 Beckhoff",
+      "e": "Beckhoff",
+      "u": "https://www.beckhoff.com",
+      "region": "德国",
+      "field": [
+        "伺服 / 运动控制"
+      ],
+      "form": [
+        "伺服驱动器"
+      ],
+      "tier": "高端专业",
+      "s": "AX",
+      "m": "AX5000 / AX8000 伺服驱动器",
+      "f": "PC 控制与 EtherCAT 生态主导者，超采样伺服驱动用于高动态设备。"
+    },
+    {
+      "v": "ABB",
+      "e": "ABB",
+      "u": "https://new.abb.com",
+      "region": "瑞士",
+      "field": [
+        "变频器 / 工业驱动",
+        "伺服 / 运动控制"
+      ],
+      "form": [
+        "变频器",
+        "伺服驱动器"
+      ],
+      "tier": "高端专业",
+      "s": "ACS / HDS",
+      "m": "ACS880 变频器 / HDS 伺服驱动",
+      "f": "全球变频器龙头，中高压/低压变频与伺服驱动，重工业为主。"
+    },
+    {
+      "v": "丹佛斯 Danfoss",
+      "e": "Danfoss",
+      "u": "https://www.danfoss.com",
+      "region": "丹麦",
+      "field": [
+        "变频器 / 工业驱动"
+      ],
+      "form": [
+        "变频器"
+      ],
+      "tier": "高端专业",
+      "s": "VLT",
+      "m": "VLT AutomationDrive / Aquadrive",
+      "f": "丹麦变频器龙头，VLT 系列覆盖暖通、水务与重载工业。"
+    },
+    {
+      "v": "博世力士乐 Bosch Rexroth",
+      "e": "Bosch Rexroth",
+      "u": "https://www.boschrexroth.com",
+      "region": "德国",
+      "field": [
+        "伺服 / 运动控制",
+        "变频器 / 工业驱动"
+      ],
+      "form": [
+        "伺服驱动器",
+        "变频器"
+      ],
+      "tier": "高端专业",
+      "s": "IndraDrive",
+      "m": "IndraDrive 系列",
+      "f": "德系液压+电驱巨头，IndraDrive 伺服/变频与 ctrlX 自动化生态。"
+    },
+    {
+      "v": "Kollmorgen",
+      "e": "Kollmorgen",
+      "u": "https://www.kollmorgen.com",
+      "region": "美国",
+      "field": [
+        "伺服 / 运动控制"
+      ],
+      "form": [
+        "伺服驱动器"
+      ],
+      "tier": "高端专业",
+      "s": "AKD / AKD2G",
+      "m": "AKD / AKD2G 伺服驱动器",
+      "f": "美系伺服系统专家，AKD 系列+直驱力矩电机，高端设备与机器人。"
+    },
+    {
+      "v": "Elmo Motion Control",
+      "e": "Elmo",
+      "u": "https://www.elmomc.com",
+      "region": "以色列",
+      "field": [
+        "伺服 / 运动控制",
+        "机器人关节模组"
+      ],
+      "form": [
+        "伺服驱动器"
+      ],
+      "tier": "高端专业",
+      "s": "Gold / Platinum",
+      "m": "Gold Line / Platinum 伺服驱动器",
+      "f": "以色列超小型高功率密度伺服驱动器，机器人/无人机/半导体设备用得多。"
+    },
+    {
+      "v": "maxon",
+      "e": "maxon",
+      "u": "https://www.maxongroup.com",
+      "region": "瑞士",
+      "field": [
+        "伺服 / 运动控制",
+        "机器人关节模组"
+      ],
+      "form": [
+        "伺服驱动器",
+        "关节模组"
+      ],
+      "tier": "高端专业",
+      "s": "EPOS / ESCON / IDX",
+      "m": "EPOS4 / ESCON / IDX 关节模组",
+      "f": "瑞士精密电机+驱动，EPOS/ESCON 伺服驱动器与 IDX 一体化关节模组，医疗/手术机器人常用。"
+    },
+    {
+      "v": "Faulhaber",
+      "e": "Faulhaber",
+      "u": "https://www.faulhaber.com",
+      "region": "德国",
+      "field": [
+        "伺服 / 运动控制"
+      ],
+      "form": [
+        "伺服驱动器",
+        "低压驱动模块"
+      ],
+      "tier": "高端专业",
+      "s": "MCBL / Motion Control",
+      "m": "MCBL 3006 / Motion Control 系列",
+      "f": "德国微电机+配套伺服驱动器，微型精密驱动。"
+    },
+    {
+      "v": "ODrive Robotics",
+      "e": "ODrive",
+      "u": "https://odriverobotics.com",
+      "region": "美国",
+      "field": [
+        "机器人低压驱动",
+        "机器人关节模组"
+      ],
+      "form": [
+        "低压驱动模块"
+      ],
+      "tier": "创客 / 开源",
+      "s": "ODrive",
+      "m": "ODrive S1 / ODrive Micro",
+      "f": "开源 BLDC 伺服驱动标杆，位置/速度/力矩闭环 + CAN，机器人、CNC 与创客项目广泛使用。"
+    },
+    {
+      "v": "mjbots",
+      "e": "mjbots",
+      "u": "https://mjbots.com",
+      "region": "美国",
+      "field": [
+        "机器人低压驱动"
+      ],
+      "form": [
+        "低压驱动模块"
+      ],
+      "tier": "创客 / 开源",
+      "s": "moteus",
+      "m": "moteus r4.11",
+      "f": "MIT 风格准直驱机器人配套，开源 BLDC 伺服控制器 moteus，四足/人形科研常用。"
+    },
+    {
+      "v": "Roboteq",
+      "e": "Roboteq",
+      "u": "https://www.roboteq.com",
+      "region": "美国",
+      "field": [
+        "AGV / 移动机器人",
+        "机器人低压驱动"
+      ],
+      "form": [
+        "低压驱动模块",
+        "整机控制器"
+      ],
+      "tier": "主流工业",
+      "s": "FBL / HBL / GBL",
+      "m": "FBL2360 / HBL2360 双通道控制器",
+      "f": "AGV/移动机器人低压大电流电机控制器，有刷/无刷双通道，CAN/RS232/以太网。"
+    },
+    {
+      "v": "Basicmicro",
+      "e": "Basicmicro",
+      "u": "https://www.basicmicro.com",
+      "region": "美国",
+      "field": [
+        "机器人低压驱动"
+      ],
+      "form": [
+        "低压驱动模块"
+      ],
+      "tier": "性价比",
+      "s": "RoboClaw",
+      "m": "RoboClaw 2x15A / 2x30A",
+      "f": "RoboClaw 有刷电机控制器，创客与小型 AGV 常用，带编码器闭环。"
+    },
+    {
+      "v": "Dimension Engineering",
+      "e": "Dimension Engineering",
+      "u": "https://www.dimensionengineering.com",
+      "region": "美国",
+      "field": [
+        "机器人低压驱动"
+      ],
+      "form": [
+        "低压驱动模块"
+      ],
+      "tier": "性价比",
+      "s": "Sabertooth",
+      "m": "Sabertooth 2x32",
+      "f": "Sabertooth 双路有刷驱动模块，接线简单可靠，教育与创客经典。"
+    },
+    {
+      "v": "Flipsky",
+      "e": "Flipsky",
+      "u": "https://flipsky.net",
+      "region": "中国",
+      "field": [
+        "机器人低压驱动",
+        "两轮车 / 车辆控制器"
+      ],
+      "form": [
+        "低压驱动模块",
+        "电调"
+      ],
+      "tier": "性价比",
+      "s": "VESC / Mini",
+      "m": "VESC 6 系列 / Mini 系列",
+      "f": "基于开源 VESC 的电调品牌，覆盖电动滑板/机器人/水上动力，高性价比。"
+    },
+    {
+      "v": "Trampa",
+      "e": "Trampa Boards",
+      "u": "https://trampaboards.com",
+      "region": "英国",
+      "field": [
+        "机器人低压驱动",
+        "两轮车 / 车辆控制器"
+      ],
+      "form": [
+        "低压驱动模块",
+        "电调"
+      ],
+      "tier": "创客 / 开源",
+      "s": "VESC",
+      "m": "VESC 75 系列",
+      "f": "VESC 开源项目发起方，高端滑板与机器人电调。"
+    },
+    {
+      "v": "高标科技",
+      "e": "Gaobiao",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "两轮车 / 车辆控制器"
+      ],
+      "form": [
+        "整机控制器"
+      ],
+      "tier": "主流工业",
+      "s": "两轮车电机控制器",
+      "m": "电动两轮车控制器",
+      "f": "电动两轮车电机控制器头部品牌，与雅迪/爱玛等整车厂配套。",
+      "w": "官网/型号待核实。"
+    },
+    {
+      "v": "晶汇科技",
+      "e": "Jinghui",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "两轮车 / 车辆控制器"
+      ],
+      "form": [
+        "整机控制器"
+      ],
+      "tier": "主流工业",
+      "s": "两轮车控制器",
+      "m": "电动两轮车控制器",
+      "f": "电动两轮车控制器主要厂商之一，FOC 正弦波方案为主。",
+      "w": "官网/型号待核实。"
+    },
+    {
+      "v": "协昌科技",
+      "e": "Xiechang",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "两轮车 / 车辆控制器"
+      ],
+      "form": [
+        "整机控制器"
+      ],
+      "tier": "主流工业",
+      "s": "两轮车控制器",
+      "m": "电动自行车/电摩控制器",
+      "f": "上市（301418）控制器厂商，电动两轮车控制器 + 功率芯片布局（芯片不单列）。",
+      "w": "官网/型号待核实。"
+    },
+    {
+      "v": "安乃达",
+      "e": "Ananda",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "两轮车 / 车辆控制器"
+      ],
+      "form": [
+        "整机控制器"
+      ],
+      "tier": "主流工业",
+      "s": "电机+控制器",
+      "m": "电驱系统 / 电机控制器",
+      "f": "上市（603350）两轮车电机+控制器套装厂商，配套整车厂。",
+      "w": "官网/型号待核实。"
+    },
+    {
+      "v": "凌博电子",
+      "e": "Lingbo",
+      "u": "",
+      "region": "中国",
+      "field": [
+        "两轮车 / 车辆控制器"
+      ],
+      "form": [
+        "整机控制器"
+      ],
+      "tier": "性价比",
+      "s": "凌博控制器",
+      "m": "电摩 FOC 控制器",
+      "f": "电动两轮车/电摩控制器品牌，改装与前装市场均有。",
+      "w": "官网/型号待核实。"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "title": "航模遥控器厂商检索",
-  "desc": "国内外 RC 发射机厂商 · 按地区 / 定位 / 空口协议 / 固件生态多维筛选 · 含在售状态 · 提示：SBUS/CRSF/PPM 是输出总线协议，非空口协议，见文末说明",
+  "desc": "国内外 RC 发射机厂商 · 按地区 / 定位 / 空口协议 / 固件生态多维筛选 · 含在售状态 · 提示：SBUS/CRSF/PPM 是输出总线协议，非空口协议；协议与固件标签按厂商产品线逐项核对",
   "icon": "🎮",
   "facets": [
     {
@@ -11,8 +11,8 @@
         "美国",
         "捷克",
         "德国",
-        "中国香港",
         "中国",
+        "中国香港",
         "瑞士"
       ]
     },
@@ -31,19 +31,23 @@
       "key": "proto",
       "label": "空口协议",
       "values": [
-        "FASSTest/T-FHSS/S-FHSS",
-        "DSMX/DSMR/DSM2",
+        "FASSTest / T-FHSS / S-FHSS",
+        "DSMX / DSMR / DSM2",
+        "SLT",
         "DMSS",
-        "Duplex EX+900M",
+        "Duplex EX + 900M",
         "HoTT",
         "M-LINK",
-        "ACCESS/ACCST/TD/TW",
-        "ELRS/多协议",
-        "AFHDS3/AFHDS2A",
-        "DSSS(DEVO)",
-        "私有数传+图传",
-        "AFHSS(已停产)",
-        "Ghost/GHST"
+        "AFHSS",
+        "GHST",
+        "ACCESS / ACCST / TD / TW",
+        "ELRS",
+        "4IN1 多协议",
+        "AFHDS / AFHDS2A / AFHDS3",
+        "DSSS / FHSS",
+        "FHSS (S-FHSS)",
+        "DEVO",
+        "私有数传 / 图传"
       ]
     },
     {
@@ -51,7 +55,7 @@
       "label": "固件生态",
       "values": [
         "原厂封闭",
-        "EdgeTX/OpenTX",
+        "EdgeTX / OpenTX",
         "ETHOS",
         "Android",
         "开源刷机"
@@ -65,7 +69,9 @@
     "m",
     "f",
     "proto",
-    "tier"
+    "tier",
+    "region",
+    "fw"
   ],
   "columns": [
     {
@@ -122,7 +128,7 @@
       "region": "日本",
       "tier": "高端专业",
       "proto": [
-        "FASSTest/T-FHSS/S-FHSS"
+        "FASSTest / T-FHSS / S-FHSS"
       ],
       "fw": [
         "原厂封闭"
@@ -139,14 +145,16 @@
       "region": "美国",
       "tier": "中端进阶",
       "proto": [
-        "DSMX/DSMR/DSM2"
+        "DSMX / DSMR / DSM2",
+        "SLT"
       ],
       "fw": [
-        "原厂封闭"
+        "原厂封闭",
+        "Android"
       ],
       "s": "iX / NX / DX",
       "m": "iX20 SE / iX14+ / NX10+ / NX8+ / NX7e+ / DX6e / DXS / SLT6",
-      "f": "北美 BNF/RTF 套机事实标准，绑定 Horizon Hobby 整机生态；接收机便宜、入门销量大。高端 iX 系列用 Android 触屏。DSMX/DSM2 为 DSSS+FHSS，GUID 跳频 23 通道；车用 DSMR/DSMR+。"
+      "f": "北美 BNF/RTF 套机事实标准，绑定 Horizon Hobby 整机生态；接收机便宜、入门销量大。高端 iX 系列用 Android 触屏（仍为封闭系统）。DSMX/DSM2 为 DSSS+FHSS，GUID 跳频 23 通道；车用 DSMR/DSMR+；入门 SLT6 用自家 SLT 协议，与 DSM 系列不互通。"
     },
     {
       "v": "JR Propo",
@@ -172,7 +180,7 @@
       "region": "捷克",
       "tier": "高端专业",
       "proto": [
-        "Duplex EX+900M"
+        "Duplex EX + 900M"
       ],
       "fw": [
         "原厂封闭"
@@ -221,7 +229,7 @@
       "region": "美国",
       "tier": "已退出/库存",
       "proto": [
-        "AFHSS(已停产)"
+        "AFHSS"
       ],
       "fw": [
         "原厂封闭"
@@ -237,10 +245,10 @@
       "region": "瑞士",
       "tier": "高端专业",
       "proto": [
-        "Ghost/GHST"
+        "GHST"
       ],
       "fw": [
-        "EdgeTX/OpenTX"
+        "EdgeTX / OpenTX"
       ],
       "s": "Ghost 模块",
       "m": "Ghost 2.4GHz JR 模块式高频头",
@@ -253,10 +261,11 @@
       "region": "中国",
       "tier": "中端进阶",
       "proto": [
-        "ACCESS/ACCST/TD/TW"
+        "ACCESS / ACCST / TD / TW"
       ],
       "fw": [
-        "ETHOS"
+        "ETHOS",
+        "EdgeTX / OpenTX"
       ],
       "s": "TANDEM / TWIN / Taranis / Horus",
       "m": "X20 PRO AW / X20RS / X18 / X14 / Q X7 / X9D Plus / X10 / X12S",
@@ -270,10 +279,11 @@
       "region": "中国",
       "tier": "入门性价比",
       "proto": [
-        "ELRS/多协议"
+        "ELRS",
+        "4IN1 多协议"
       ],
       "fw": [
-        "EdgeTX/OpenTX"
+        "EdgeTX / OpenTX"
       ],
       "s": "TX / Boxer / Zorro / Pocket",
       "m": "TX16S MK3 MAX / TX15 MAX / Boxer MAX / GX15 MAX / TX12 MKII / Zorro / Pocket / T8L",
@@ -286,10 +296,11 @@
       "region": "中国",
       "tier": "入门性价比",
       "proto": [
-        "ELRS/多协议"
+        "ELRS",
+        "4IN1 多协议"
       ],
       "fw": [
-        "EdgeTX/OpenTX"
+        "EdgeTX / OpenTX"
       ],
       "s": "T / T-Lite",
       "m": "T15 PRO / T18 / T22 Duo / T14 / T12 Max / T-Lite V2 / Bumblebee",
@@ -302,7 +313,7 @@
       "region": "中国",
       "tier": "中端进阶",
       "proto": [
-        "AFHDS3/AFHDS2A"
+        "AFHDS / AFHDS2A / AFHDS3"
       ],
       "fw": [
         "原厂封闭"
@@ -319,15 +330,14 @@
       "region": "中国",
       "tier": "中端进阶",
       "proto": [
-        "AFHDS3/AFHDS2A",
-        "ELRS/多协议"
+        "DSSS / FHSS"
       ],
       "fw": [
         "原厂封闭"
       ],
       "s": "AT / T / RC",
       "m": "AT10 II / AT9S Pro / T16D / T12D / T8FB / RC8X / RC6GS V3",
-      "f": "国产航模/车模中坚，强项是\"遥控器+飞控+电调+接收机\"整套方案；AT9S/AT10 固定翼口碑好，价格约 Futaba 同级 1/3–1/5。T16D/T12D 加入 ELRS 选项覆盖开源链路；车模 RC8X 对标中端枪控。"
+      "f": "国产航模/车模中坚，强项是\"遥控器+飞控+电调+接收机\"整套方案；AT9S/AT10 固定翼口碑好，价格约 Futaba 同级 1/3–1/5。采用自有 DSSS/FHSS 跳频（AT9 系列 DSSS&FHSS 16 信道、T 系列 FHSS 67 信道），不兼容富斯系接收机；AT9S Pro/T16D/T12D 支持外接 ELRS/CRSF 高频头（非内置）。车模 RC8X 对标中端枪控。"
     },
     {
       "v": "SIYI 思翼",
@@ -336,9 +346,10 @@
       "region": "中国",
       "tier": "行业应用",
       "proto": [
-        "私有数传+图传"
+        "私有数传 / 图传"
       ],
       "fw": [
+        "原厂封闭",
         "Android"
       ],
       "s": "MK / HM",
@@ -352,7 +363,7 @@
       "region": "中国",
       "tier": "已退出/库存",
       "proto": [
-        "DSSS(DEVO)"
+        "DEVO"
       ],
       "fw": [
         "开源刷机"
@@ -368,14 +379,17 @@
       "region": "中国香港",
       "tier": "入门性价比",
       "proto": [
-        "AFHDS3/AFHDS2A"
+        "AFHDS / AFHDS2A / AFHDS3",
+        "ACCESS / ACCST / TD / TW"
       ],
       "fw": [
-        "EdgeTX/OpenTX"
+        "原厂封闭",
+        "ETHOS",
+        "开源刷机"
       ],
       "s": "Turnigy",
       "m": "Evolution Pro / TGY-i6/i6S/i10 / T6A-V2 / TWIN X14",
-      "f": "跨境电商自有品牌（贴牌/ODM），无独立官网。9X/9XR 曾是开源改装经典（ER9x 固件）；现主力为低价 AFHDS 2A 入门控，以及与 FrSky 合作的 TWIN X14（双 2.4G ACCESS、HobbyKing 橙色版）。"
+      "f": "跨境电商自有品牌（贴牌/ODM），无独立官网。9X/9XR 曾是开源改装经典（er9x 固件）；现主力为低价 AFHDS 2A 入门控（TGY-i6/i6S/i10 即富斯贴牌）；另有与 FrSky 合作的 TWIN X14（HobbyKing 橙色独占版，TWIN 双 2.4G + ACCST D16/ACCESS 兼容，跑 ETHOS）。"
     },
     {
       "v": "Microzone 迈科",
@@ -384,14 +398,14 @@
       "region": "中国",
       "tier": "入门性价比",
       "proto": [
-        "AFHDS3/AFHDS2A"
+        "FHSS (S-FHSS)"
       ],
       "fw": [
         "原厂封闭"
       ],
       "s": "MC",
       "m": "MC6 / MC7",
-      "f": "低价 6/7 通道入门遥控器，社区常提，几十至百元级；主要面向玩具级与入门固定翼，生态与售后较弱。",
+      "f": "低价 6/7 通道入门遥控器，社区常提，几十至百元级；使用自有 FHSS(S-FHSS) 制式（MC6C 协议），非富斯制式，接收机不可混用；主要面向玩具级与入门固定翼，生态与售后较弱。",
       "w": "未找到可核验的独立官网，建议通过电商渠道搜索\"Microzone MC6\"。"
     },
     {
@@ -401,14 +415,14 @@
       "region": "中国",
       "tier": "中端进阶",
       "proto": [
-        "ELRS/多协议"
+        "ELRS"
       ],
       "fw": [
-        "EdgeTX/OpenTX"
+        "EdgeTX / OpenTX"
       ],
       "s": "Commando",
       "m": "Commando 8 / Commando 14",
-      "f": "以 FPV 穿越机整机闻名，兼营遥控器；Commando 系列内置 ELRS，主打 FPV 玩家一站式配套。"
+      "f": "以 FPV 穿越机整机闻名，兼营遥控器；Commando 系列仅内置 ELRS 射频（不支持 4IN1 多协议），主打 FPV 玩家一站式配套。"
     }
   ]
 }
