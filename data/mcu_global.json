@@ -1,0 +1,656 @@
+{
+  "title": "境外 MCU / SoC 厂商",
+  "desc": "中国大陆以外主要厂商（含中国台湾地区企业），覆盖 Cortex-M/A、Neoverse、RISC-V 与自研核",
+  "icon": "🌍",
+  "facets": [
+    {
+      "key": "t",
+      "label": "类型",
+      "values": [
+        "通用MCU",
+        "车规MCU",
+        "无线SoC",
+        "音频/穿戴SoC",
+        "应用处理器",
+        "AI视觉SoC",
+        "车规SoC",
+        "FPGA+SoC",
+        "CPU IP"
+      ]
+    },
+    {
+      "key": "c",
+      "label": "内核",
+      "values": [
+        "M0/M0+",
+        "M3",
+        "M4",
+        "M7",
+        "M23/M33",
+        "M55/M85",
+        "A53",
+        "A55",
+        "A72",
+        "A76",
+        "Neoverse",
+        "RISC-V",
+        "自研核",
+        "无核/射频收发"
+      ]
+    },
+    {
+      "key": "r",
+      "label": "射频",
+      "values": [
+        "无",
+        "Wi-Fi",
+        "蓝牙",
+        "Zigbee/Thread",
+        "2.4G私有",
+        "蜂窝",
+        "GNSS",
+        "LoRa/Sub-GHz"
+      ]
+    },
+    {
+      "key": "region",
+      "label": "地区",
+      "values": [
+        "美国",
+        "欧洲",
+        "日本",
+        "韩国",
+        "中国台湾",
+        "以色列"
+      ]
+    }
+  ],
+  "searchKeys": [
+    "v",
+    "e",
+    "s",
+    "m",
+    "f"
+  ],
+  "items": [
+    {
+      "v": "意法半导体",
+      "e": "STMicroelectronics",
+      "u": "https://www.st.com",
+      "region": "欧洲",
+      "t": [
+        "通用MCU",
+        "车规MCU"
+      ],
+      "c": [
+        "M0/M0+",
+        "M3",
+        "M4",
+        "M7",
+        "M23/M33",
+        "M55/M85"
+      ],
+      "r": [
+        "无"
+      ],
+      "s": "STM32 / SPC5 / Stellar",
+      "m": "STM32F103 / F407 / H743 / U585 / H7RS / SPC58 / Stellar E",
+      "f": "全球通用 MCU 龙头，STM32 生态最全（CubeMX/CubeIDE/HAL），覆盖 M0 到 M7/M55；车规另有 SPC5（PowerPC/Cortex-M）与新一代 Stellar（M7/M4），面向动力、底盘与区域控制。"
+    },
+    {
+      "v": "恩智浦",
+      "e": "NXP",
+      "u": "https://www.nxp.com",
+      "region": "欧洲",
+      "t": [
+        "通用MCU",
+        "车规MCU",
+        "应用处理器"
+      ],
+      "c": [
+        "M0/M0+",
+        "M3",
+        "M4",
+        "M7",
+        "M23/M33",
+        "A53",
+        "A55",
+        "A72"
+      ],
+      "r": [
+        "Wi-Fi",
+        "蓝牙"
+      ],
+      "s": "LPC / MCX / i.MX / S32",
+      "m": "LPC55S69 / MCX N947 / i.MX 93 / i.MX 8M Plus / S32K3xx / S32G3",
+      "f": "LPC 老牌广受欢迎，MCX 为新一代；i.MX 8/9 应用处理器覆盖 A53/A55/A72 + M33/M7 实时域；车规 S32K 为 M4/M7 MCU、S32G 为网关/区域处理器，AUTOSAR 支持完善。"
+    },
+    {
+      "v": "微芯科技",
+      "e": "Microchip (含 Atmel)",
+      "u": "https://www.microchip.com",
+      "region": "美国",
+      "t": [
+        "通用MCU",
+        "车规MCU"
+      ],
+      "c": [
+        "M0/M0+",
+        "M4",
+        "M7",
+        "自研核"
+      ],
+      "r": [
+        "无"
+      ],
+      "s": "SAM / AVR / PIC",
+      "m": "SAM D21 / SAME70 / SAMD51 / AVR ATmega328 / PIC32MZ",
+      "f": "收购 Atmel 后同时拥有 AVR/PIC 8/16 位与 SAM Cortex-M 线；AVR 生态（Arduino）庞大；开发工具 MPLAB X 免费。"
+    },
+    {
+      "v": "瑞萨电子",
+      "e": "Renesas",
+      "u": "https://www.renesas.com",
+      "region": "日本",
+      "t": [
+        "通用MCU",
+        "车规MCU",
+        "车规SoC"
+      ],
+      "c": [
+        "M0/M0+",
+        "M4",
+        "M23/M33",
+        "M55/M85",
+        "自研核",
+        "A55",
+        "A76"
+      ],
+      "r": [
+        "蓝牙"
+      ],
+      "s": "RA / RX / RH850 / R-Car",
+      "m": "RA4M1 / RA8D1(M85) / RX65N / RH850/U2x / R-Car V4H",
+      "f": "RA 基于 Cortex-M（RA8 为首批 M85 之一），RX/RH850 为自研核；RH850 车身/动力/网关车规 MCU 海量装车；R-Car V4H/S4 为 ADAS 与网关 SoC，全球领先。"
+    },
+    {
+      "v": "德州仪器",
+      "e": "TI",
+      "u": "https://www.ti.com",
+      "region": "美国",
+      "t": [
+        "通用MCU",
+        "车规MCU",
+        "应用处理器"
+      ],
+      "c": [
+        "M0/M0+",
+        "M4",
+        "A53",
+        "自研核"
+      ],
+      "r": [
+        "蓝牙",
+        "2.4G私有"
+      ],
+      "s": "MSPM0 / C2000 / Sitara / Hercules",
+      "m": "MSPM0G3507 / TMS320F28379D / AM623 / TDA4VM / TMS570LS3137",
+      "f": "C2000 是数字电源/电机控制事实标准；MSP430/MSPM0 超低功耗；Sitara AM6x 为工业 A53，TDA4VM 车规视觉 SoC（A72+R5F+C7x）；Hercules/TMS570 为锁步安全 MCU。"
+    },
+    {
+      "v": "英飞凌",
+      "e": "Infineon",
+      "u": "https://www.infineon.com",
+      "region": "欧洲",
+      "t": [
+        "通用MCU",
+        "车规MCU"
+      ],
+      "c": [
+        "M0/M0+",
+        "M4",
+        "M7",
+        "自研核"
+      ],
+      "r": [
+        "蓝牙",
+        "Wi-Fi"
+      ],
+      "s": "XMC / PSoC / AURIX",
+      "m": "XMC4500 / PSoC 6 / AURIX TC3x(TC39x) / TC4x(TC4Dx)",
+      "f": "PSoC 可编程模拟/数字阵列独树一帜；AURIX TriCore 是车规动力/底盘/制动/EPS 主力（TC4x 集成 PPU、ASIL-D，非 Cortex 核）；收购 Cypress 后补齐 Wi-Fi/BT。"
+    },
+    {
+      "v": "Silicon Labs",
+      "e": "Silicon Labs",
+      "u": "https://www.silabs.com",
+      "region": "美国",
+      "t": [
+        "通用MCU",
+        "无线SoC"
+      ],
+      "c": [
+        "M0/M0+",
+        "M3",
+        "M4",
+        "M23/M33",
+        "无核/射频收发"
+      ],
+      "r": [
+        "蓝牙",
+        "Zigbee/Thread",
+        "2.4G私有",
+        "LoRa/Sub-GHz"
+      ],
+      "s": "EFM32 / EFR32 / Si446x",
+      "m": "EFM32PG / EFR32MG21 / EFR32BG22 / Si4463(Sub-GHz 收发)",
+      "f": "EFM32 超低功耗 MCU；EFR32 多协议无线 SoC（BLE/Zigbee/Thread）；Si4463 为经典 Sub-GHz FSK/OOK 收发器（142–1050MHz、-126dBm、+20dBm、QFN20，不带 MCU 核），国产 QX403 即 Pin-to-Pin 直替它；Simplicity Studio + WDS 生态完善。"
+    },
+    {
+      "v": "新唐科技",
+      "e": "Nuvoton",
+      "u": "https://www.nuvoton.com",
+      "region": "中国台湾",
+      "t": [
+        "通用MCU"
+      ],
+      "c": [
+        "M0/M0+",
+        "M4",
+        "M23/M33"
+      ],
+      "r": [
+        "无"
+      ],
+      "s": "M 系列 / NUC",
+      "m": "M051 / M451 / M471 / M481 / NUC980",
+      "f": "中国台湾地区厂商，MCU 产品线完整（M0/M4/M23），主打工业、家电、电机；还有 NUC 系列 A 核工控 MP 与音频芯片。"
+    },
+    {
+      "v": "合泰半导体",
+      "e": "Holtek",
+      "u": "https://www.holtek.com",
+      "region": "中国台湾",
+      "t": [
+        "通用MCU"
+      ],
+      "c": [
+        "M0/M0+",
+        "M3",
+        "M4"
+      ],
+      "r": [
+        "无"
+      ],
+      "s": "HT32 / HT66",
+      "m": "HT32F52352 / HT32F1655 / HT66F",
+      "f": "中国台湾地区厂商，MCU 与 8 位 MCU 并重，家电/电池供电/显示器应用见长。"
+    },
+    {
+      "v": "Ambiq",
+      "e": "Ambiq Micro",
+      "u": "https://ambiq.com",
+      "region": "美国",
+      "t": [
+        "通用MCU"
+      ],
+      "c": [
+        "M0/M0+",
+        "M4",
+        "M55/M85"
+      ],
+      "r": [
+        "蓝牙"
+      ],
+      "s": "Apollo",
+      "m": "Apollo510 / Apollo520 / Apollo550",
+      "f": "主打超低功耗，自研 SPOT 阈值电压技术；Apollo510 为 Cortex-M55 + Ethos-U55 NPU，可穿戴与边缘 AI 续航领先。"
+    },
+    {
+      "v": "Nordic 半导体",
+      "e": "Nordic Semiconductor",
+      "u": "https://www.nordicsemi.com",
+      "region": "欧洲",
+      "t": [
+        "无线SoC"
+      ],
+      "c": [
+        "M4",
+        "M23/M33"
+      ],
+      "r": [
+        "蓝牙",
+        "Zigbee/Thread",
+        "2.4G私有",
+        "蜂窝"
+      ],
+      "s": "nRF52 / nRF53 / nRF54 / nRF91",
+      "m": "nRF52840 / nRF5340(双M33) / nRF54L15 / nRF54LM20B / nRF9161",
+      "f": "BLE 全球龙头，nRF54 系列集成 Cortex-M33 与自研 Axon NPU；nRF Connect SDK 生态极佳；覆盖 BLE/Mesh/Thread/Matter/蜂窝/NTN 卫星。"
+    },
+    {
+      "v": "高通",
+      "e": "Qualcomm",
+      "u": "https://www.qualcomm.com",
+      "region": "美国",
+      "t": [
+        "无线SoC",
+        "应用处理器",
+        "车规SoC"
+      ],
+      "c": [
+        "自研核",
+        "A53",
+        "A55",
+        "A76"
+      ],
+      "r": [
+        "Wi-Fi",
+        "蓝牙",
+        "蜂窝"
+      ],
+      "s": "骁龙 / QCC / Snapdragon Ride",
+      "m": "骁龙 8 Elite Gen 5 / QCC5181 / SA8650P / Ride Elite",
+      "f": "手机 SoC 与基带全球龙头，自研 Oryon CPU；QCC 系列为 TWS 音频主力；Snapdragon Ride 面向舱驾一体与 ADAS。"
+    },
+    {
+      "v": "联发科",
+      "e": "MediaTek",
+      "u": "https://www.mediatek.com",
+      "region": "中国台湾",
+      "t": [
+        "无线SoC",
+        "应用处理器",
+        "车规SoC"
+      ],
+      "c": [
+        "自研核",
+        "A53",
+        "A55",
+        "A76"
+      ],
+      "r": [
+        "Wi-Fi",
+        "蓝牙",
+        "蜂窝"
+      ],
+      "s": "天玑 / Genio / 天玑汽车",
+      "m": "天玑 9500 / Genio 1200(MT8395) / Genio 520 / C-X1",
+      "f": "中国台湾地区厂商，手机 SoC 出货全球前列，天玑 9500 采用 Arm C1 核族；Genio 为 IoT 边缘 AI 平台；车载 C-X1 面向智能座舱。"
+    },
+    {
+      "v": "瑞昱",
+      "e": "Realtek",
+      "u": "https://www.realtek.com",
+      "region": "中国台湾",
+      "t": [
+        "无线SoC"
+      ],
+      "c": [
+        "M4",
+        "M23/M33"
+      ],
+      "r": [
+        "Wi-Fi",
+        "蓝牙"
+      ],
+      "s": "RTL87xx / RTL88xx",
+      "m": "RTL8720DN / RTL8762 / RTL8812",
+      "f": "中国台湾地区厂商，Wi-Fi/BT 芯片与网卡方案出货巨大；RTL8720 为 Wi-Fi+BLE MCU，Ameba SDK 支持 Arduino。"
+    },
+    {
+      "v": "u-blox",
+      "e": "u-blox",
+      "u": "https://www.u-blox.com",
+      "region": "欧洲",
+      "t": [
+        "无线SoC"
+      ],
+      "c": [
+        "M4"
+      ],
+      "r": [
+        "蜂窝",
+        "GNSS",
+        "Wi-Fi",
+        "蓝牙"
+      ],
+      "s": "NINA / ANNA / SARA / M8",
+      "m": "NINA-W10 / SARA-R5 / ZED-F9P",
+      "f": "瑞士厂商，蜂窝（LTE-M/NB-IoT）、GNSS 定位与 Wi-Fi/BT 模组/芯片方案领先，主打工业与车规联网。"
+    },
+    {
+      "v": "Semtech",
+      "e": "Semtech (升特)",
+      "u": "https://www.semtech.com",
+      "region": "美国",
+      "t": [
+        "无线SoC"
+      ],
+      "c": [
+        "无核/射频收发"
+      ],
+      "r": [
+        "LoRa/Sub-GHz",
+        "2.4G私有",
+        "GNSS"
+      ],
+      "s": "LoRa Connect / LoRa Edge / LoRa Plus",
+      "m": "SX1280 / SX1281(2.4G LoRa) / LR1121(多频+卫星) / SX1262 / LLCC68 / LR2021(Gen4)",
+      "f": "LoRa 技术发明者与核心 IP 持有方，全球 5 亿+ LoRa 器件；SX1280 为 2.4GHz LoRa/FLRC 收发器，LR1121 支持 Sub-GHz+2.4GHz+卫星 L/S 频段；均为纯射频收发器（不带 CPU 核，需外接 MCU）。"
+    },
+    {
+      "v": "苹果",
+      "e": "Apple",
+      "u": "https://www.apple.com",
+      "region": "美国",
+      "t": [
+        "应用处理器",
+        "音频/穿戴SoC"
+      ],
+      "c": [
+        "自研核"
+      ],
+      "r": [
+        "Wi-Fi",
+        "蓝牙"
+      ],
+      "s": "A 系列 / M 系列 / W 系列",
+      "m": "A19 Pro / M5 / W3 / U2",
+      "f": "自研 Apple Silicon CPU/GPU/NPU，A 系列用于 iPhone、M 系列用于 Mac/iPad、W/U 系列用于手表与超宽带；不对外供货。"
+    },
+    {
+      "v": "英伟达",
+      "e": "NVIDIA",
+      "u": "https://www.nvidia.com",
+      "region": "美国",
+      "t": [
+        "应用处理器",
+        "AI视觉SoC",
+        "车规SoC"
+      ],
+      "c": [
+        "A72",
+        "A76",
+        "Neoverse"
+      ],
+      "r": [
+        "无"
+      ],
+      "s": "Jetson / DRIVE",
+      "m": "Jetson Orin NX / AGX Orin(12×A78AE) / Jetson Thor / DRIVE Thor",
+      "f": "Jetson 为边缘 AI/机器人主流平台；Thor 采用 14 核 Neoverse-V3AE + Blackwell GPU，最高 2070 FP4 TFLOPS；CUDA 生态护城河极深。"
+    },
+    {
+      "v": "三星",
+      "e": "Samsung",
+      "u": "https://www.samsung.com",
+      "region": "韩国",
+      "t": [
+        "应用处理器"
+      ],
+      "c": [
+        "A53",
+        "A55",
+        "A72",
+        "A76",
+        "自研核",
+        "M55/M85"
+      ],
+      "r": [
+        "蜂窝",
+        "Wi-Fi",
+        "蓝牙"
+      ],
+      "s": "Exynos",
+      "m": "Exynos 2500 / 1480 / W1000 / Auto V920",
+      "f": "自研 Exynos 应用处理器，旗舰采用 Cortex-X4/A720/A520 或自研 C1；车规 Exynos Auto V920 面向数字座舱。"
+    },
+    {
+      "v": "安谋科技",
+      "e": "Arm Ltd.",
+      "u": "https://www.arm.com",
+      "region": "欧洲",
+      "t": [
+        "CPU IP"
+      ],
+      "c": [
+        "M0/M0+",
+        "M3",
+        "M4",
+        "M7",
+        "M23/M33",
+        "M55/M85",
+        "A53",
+        "A55",
+        "A72",
+        "A76",
+        "Neoverse"
+      ],
+      "r": [
+        "无"
+      ],
+      "s": "Cortex / Neoverse / Ethos",
+      "m": "Cortex-M85 / M55 / A78 / Neoverse V3 / Ethos-U NPU",
+      "f": "全球 MCU/AP CPU IP 霸主，Cortex-M/A/R 与 Neoverse 全系授权；几乎每家 MCU 厂商都基于其 IP；不卖成品芯片。"
+    },
+    {
+      "v": "博世",
+      "e": "Bosch",
+      "u": "https://www.bosch-mobility.com",
+      "region": "欧洲",
+      "t": [
+        "车规SoC"
+      ],
+      "c": [
+        "自研核"
+      ],
+      "r": [
+        "无"
+      ],
+      "s": "ADAS Integration Platform / 雷达 SoC",
+      "m": "ADAS 域控平台(10–1000 TOPS) / SX600 雷达 SoC",
+      "f": "Tier1 系统方案商，ADAS 平台采用多 SoC 方案（芯片来自不同厂商），自研内容是平台集成与软件；另有 77GHz 雷达 SoC。"
+    },
+    {
+      "v": "Mobileye",
+      "e": "Mobileye (Intel)",
+      "u": "https://www.mobileye.com",
+      "region": "以色列",
+      "t": [
+        "AI视觉SoC",
+        "车规SoC"
+      ],
+      "c": [
+        "自研核"
+      ],
+      "r": [
+        "无"
+      ],
+      "s": "EyeQ",
+      "m": "EyeQ6 High(34 DL TOPS) / EyeQ6 Lite(5 TOPS) / EyeQ5",
+      "f": "视觉 ADAS SoC 龙头，EyeQ6 采用 MIPS I6500 架构（非 Cortex-A），下一代已授权 RISC-V；配套 REM 众包地图与 SuperVision 方案。"
+    },
+    {
+      "v": "超威半导体",
+      "e": "AMD (含 Xilinx)",
+      "u": "https://www.amd.com",
+      "region": "美国",
+      "t": [
+        "应用处理器",
+        "车规SoC",
+        "FPGA+SoC"
+      ],
+      "c": [
+        "A53",
+        "A55",
+        "A72",
+        "A76"
+      ],
+      "r": [
+        "无"
+      ],
+      "s": "Zynq / Versal",
+      "m": "Zynq 7000(A9) / UltraScale+ MPSoC(A53) / Versal AI Edge(A72) / Versal Prime Gen2(A78AE)",
+      "f": "FPGA+SoC 自适应计算龙头；Zynq 集成 Cortex-A9/A53 + FPGA；Versal 集成 AI 引擎与 A72/A78AE，面向工业视觉与车规 ADAS。"
+    },
+    {
+      "v": "英特尔 / Altera",
+      "e": "Intel / Altera",
+      "u": "https://www.altera.com",
+      "region": "美国",
+      "t": [
+        "应用处理器",
+        "FPGA+SoC"
+      ],
+      "c": [
+        "A53",
+        "A55",
+        "A72",
+        "A76"
+      ],
+      "r": [
+        "无"
+      ],
+      "s": "Agilex / Cyclone / Arria",
+      "m": "Agilex 7 SoC(A53×4) / Agilex 5(A76+A55) / Cyclone V SoC(A9)",
+      "f": "Altera 已于 2024 年从 Intel 分拆独立；SoC FPGA 集成 Cortex-A53/A76 + FPGA 逻辑，面向数据中心加速、雷达、机器视觉。"
+    },
+    {
+      "v": "SiFive",
+      "e": "SiFive",
+      "u": "https://www.sifive.com",
+      "region": "美国",
+      "t": [
+        "CPU IP"
+      ],
+      "c": [
+        "RISC-V"
+      ],
+      "r": [
+        "无"
+      ],
+      "s": "Performance / Intelligence / Essential",
+      "m": "P870 / P870-D / P870-A(车规) / X390 / U74",
+      "f": "RISC-V IP 龙头，P870 为 6 发射乱序、支持 32 核集群，P870-A 为车规版；出售 IP 授权而非成品 MCU。"
+    },
+    {
+      "v": "GreenWaves",
+      "e": "GreenWaves Technologies",
+      "u": "https://greenwaves-technologies.com",
+      "region": "欧洲",
+      "t": [
+        "应用处理器"
+      ],
+      "c": [
+        "RISC-V"
+      ],
+      "r": [
+        "无"
+      ],
+      "s": "GAP",
+      "m": "GAP9 / GAP8",
+      "f": "法国厂商，GAP9 为 10 核 RISC-V（1 控制核 + 9 计算核）+ NE16 NPU，超低功耗边缘 AI，面向助听/ANC/可穿戴传感。"
+    }
+  ]
+}

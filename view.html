@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>检索 · q_check_sys</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">q_check_sys<span>统一元件 / 厂商检索系统</span></div>
+    <a href="index.html">← 返回首页</a>
+  </div>
+
+  <header>
+    <h1 id="ttl">加载中…</h1>
+    <p id="desc"></p>
+  </header>
+
+  <div class="panel">
+    <input id="q" type="search" placeholder="搜索厂商 / 系列 / 型号 / 特点…" autocomplete="off">
+    <div id="filters"></div>
+  </div>
+
+  <div class="bar">
+    <span id="count"></span>
+    <button id="reset">清除全部筛选</button>
+  </div>
+
+  <div class="tablebox">
+    <table>
+      <thead id="thead"></thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <div class="empty" id="empty">没有匹配的记录，换个条件试试。</div>
+  </div>
+
+  <footer id="foot"></footer>
+</div>
+
+<script src="data/bundle.js"></script>
+<script src="assets/engine.js"></script>
+<script>
+(async function () {
+  const id = new URLSearchParams(location.search).get('cat') || 'mcu_cn';
+  const { meta, data, source } = await window.QEngine.load();
+  const info = meta.find(c => c.id === id);
+  const cfg = data[id];
+  if (!cfg) {
+    document.getElementById('ttl').textContent = '未找到品类：' + id;
+    document.getElementById('desc').innerHTML = '请从 <a href="index.html">首页</a> 选择已有检索表。';
+    return;
+  }
+  document.title = cfg.title + ' · q_check_sys';
+  document.getElementById('foot').textContent =
+    (info && info.note ? info.note + ' · ' : '') +
+    (source === 'json' ? '数据源 JSON' : '数据源 bundle.js') + ' · 点击官网在新标签页打开';
+  window.QEngine.mount(cfg);
+})();
+</script>
+</body>
+</html>

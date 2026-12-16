@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>q_check_sys · 统一检索系统</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">q_check_sys<span>统一元件 / 厂商检索系统</span></div>
+    <span style="font-size:12px;color:var(--muted)"><span id="total"></span> · <span id="src"></span></span>
+  </div>
+
+  <header>
+    <h1>统一检索系统</h1>
+    <p>按品类集中查询厂商、型号与官网 · 点卡片进入，支持关键词 + 多维筛选 · 数据文件独立，新增品类只需加一个 JS</p>
+  </header>
+
+  <div class="section-title">检索品类</div>
+  <div class="grid" id="cats"></div>
+
+  <div class="note" style="margin-top:24px">
+    <b>如何使用 / 如何扩展</b>
+    ① 点击品类卡片进入检索页，顶部关键词框 + 下方标签筛选可组合使用（同维度"或"、跨维度"且"）。<br>
+    ② 所有"厂商名 / 官网"列均可点击，在新标签页直达官网。<br>
+    ③ <b>数据与前端已分离</b>：<code>data/*.json</code> 是唯一数据源，前端只负责渲染。改数据后刷新页面即可生效（走本地服务时）。<br>
+    ④ <b>新增品类</b>：在 <code>data/</code> 下新建一个 <code>&lt;id&gt;.json</code>（含 title/desc/facets/items），在 <code>data/catalog.json</code> 登记一条，然后运行 <code>node _tools/build.js</code> 更新 bundle，无需改页面代码。<br>
+    ⑤ 双击打开（file://）时浏览器会拦截 fetch，页面自动降级读取 <code>data/bundle.js</code>；想直接读 JSON 请用 <code>start.bat</code> 启动本地服务。旧版两个独立 HTML 已移入 <code>tmp/</code> 备份。
+  </div>
+
+  <footer>本地静态系统 · 无需服务器 · 浏览器直接打开 index.html 即可</footer>
+</div>
+
+<script src="data/bundle.js"></script>
+<script src="assets/engine.js"></script>
+<script>
+(async function () {
+  const { meta, data, source } = await window.QEngine.load();
+  window.QEngine.mountIndex(meta, data);
+  const el = document.getElementById('src');
+  if (el) el.textContent = source === 'json' ? '数据源：JSON 文件' : '数据源：bundle.js（本地直开模式）';
+})();
+</script>
+</body>
+</html>
